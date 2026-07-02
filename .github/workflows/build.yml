@@ -1,0 +1,38 @@
+name: Publish docs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      BUILDKIT_PROGRESS: plain
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clone flatcapsule
+        run: git clone https://github.com/flatcapsule/flatcapsule
+
+      - name: Build docs image
+        run: |
+          docker build \
+            -f flatcapsule/docker/Dockerfile.mkdocs \
+            -t flatcapsule-mkdocs \
+            flatcapsule
+
+      - name: Build all versions
+        run: |
+          docker run --rm \
+            -v "$PWD/flatcapsule:/flatcapsule-src" \
+            -v "$PWD:/docs" \
+            flatcapsule-mkdocs sh /docs/publish.sh
+
+      - name: Push gh-pages
+        run: git push --force origin gh-pages
