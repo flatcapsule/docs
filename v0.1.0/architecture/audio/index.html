@@ -1,0 +1,1086 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://flatcapsule.github.io/docs/v0.1.0/architecture/audio/" rel="canonical"/>
+<link href="../spec/analyze-audio/" rel="prev"/>
+<link href="alsa/" rel="next"/>
+<link href="../../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>Overview - FlatCapsule</title>
+<link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../assets/stylesheets/panzoom.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<style>.md-typeset .md-tag.md-tag--matched{background-color:var(--md-accent-fg-color,#448aff);color:#fff}</style><meta name="panzoom-theme" content="material">
+<meta name="panzoom-data" content='{"selectors": [".mermaid", ".drawio", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#audio">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="FlatCapsule" class="md-header__button md-logo" data-md-component="logo" href="../.." title="FlatCapsule">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            FlatCapsule
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Overview
+            
+          </span>
+</div>
+</div>
+</div>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/flatcapsule/flatcapsule" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="FlatCapsule" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="FlatCapsule">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    FlatCapsule
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/flatcapsule/flatcapsule" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../tutorial/run-vkcube/">
+<span class="md-ellipsis">
+    
+  
+    Run vkcube with the GPU Capsule
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../tutorial/run-firefox/">
+<span class="md-ellipsis">
+    
+  
+    Run Firefox with the Audio Capsule
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../reference/cli/">
+<span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Explanation
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../explanation/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../explanation/seed-assembly/">
+<span class="md-ellipsis">
+    
+  
+    Seed Assembly
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../explanation/discovering-the-closure/">
+<span class="md-ellipsis">
+    
+  
+    Discovering the closure
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../explanation/per-library-model/">
+<span class="md-ellipsis">
+    
+  
+    The per-library model
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../explanation/comparison-pipeline/">
+<span class="md-ellipsis">
+    
+  
+    The comparison pipeline
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../explanation/glibc-constraint/">
+<span class="md-ellipsis">
+    
+  
+    The glibc constraint
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../explanation/vulkan-icd-gap/">
+<span class="md-ellipsis">
+    
+  
+    The Vulkan ICD gap
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../explanation/resolver-consumer-contract/">
+<span class="md-ellipsis">
+    
+  
+    The resolver-consumer contract
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../packages/">
+<span class="md-ellipsis">
+    
+  
+    Packages
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Spec
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Spec
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../spec/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../spec/generate/">
+<span class="md-ellipsis">
+    
+  
+    Generating a Capsule
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../spec/analyze-gpu/">
+<span class="md-ellipsis">
+    
+  
+    Analyzing the GPU Stack
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../spec/analyze-audio/">
+<span class="md-ellipsis">
+    
+  
+    Analyzing the Audio Stack
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_5_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Audio
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_5_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Audio
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-decision-that-separates-audio-from-graphics">
+<span class="md-ellipsis">
+      
+        The decision that separates audio from graphics
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-one-fact-every-choice-turns-on-which-server-stays-live">
+<span class="md-ellipsis">
+      
+        The one fact every choice turns on: which server stays live
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#four-mechanisms">
+<span class="md-ellipsis">
+      
+        Four mechanisms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#which-mechanisms-each-system-gets">
+<span class="md-ellipsis">
+      
+        Which mechanisms each system gets
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#why-every-mechanism-runs-per-architecture">
+<span class="md-ellipsis">
+      
+        Why every mechanism runs per architecture
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-runtime-handoff">
+<span class="md-ellipsis">
+      
+        The runtime handoff
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#related-pages">
+<span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="alsa/">
+<span class="md-ellipsis">
+    
+  
+    ALSA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="pulseaudio/">
+<span class="md-ellipsis">
+    
+  
+    PulseAudio
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="pipewire/">
+<span class="md-ellipsis">
+    
+  
+    PipeWire
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="firmware/">
+<span class="md-ellipsis">
+    
+  
+    Firmware topology (SOF)
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../appendix/portability/">
+<span class="md-ellipsis">
+    
+  
+    Portability
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Bundle formats
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Bundle formats
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../appendix/bundle-formats/appimage/">
+<span class="md-ellipsis">
+    
+  
+    AppImage
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../appendix/bundle-formats/flatpak/">
+<span class="md-ellipsis">
+    
+  
+    Flatpak
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../appendix/bundle-formats/snap/">
+<span class="md-ellipsis">
+    
+  
+    Snap
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Linux primitives
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux primitives
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../appendix/linux-primitives/dynamic-linker/">
+<span class="md-ellipsis">
+    
+  
+    The dynamic linker
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../appendix/linux-primitives/mount-namespaces/">
+<span class="md-ellipsis">
+    
+  
+    Mount namespaces
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../appendix/linux-primitives/user-namespaces/">
+<span class="md-ellipsis">
+    
+  
+    User namespaces
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Libraries
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Libraries
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../appendix/libraries/video-stack/">
+<span class="md-ellipsis">
+    
+  
+    Video Stack
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-decision-that-separates-audio-from-graphics">
+<span class="md-ellipsis">
+      
+        The decision that separates audio from graphics
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-one-fact-every-choice-turns-on-which-server-stays-live">
+<span class="md-ellipsis">
+      
+        The one fact every choice turns on: which server stays live
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#four-mechanisms">
+<span class="md-ellipsis">
+      
+        Four mechanisms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#which-mechanisms-each-system-gets">
+<span class="md-ellipsis">
+      
+        Which mechanisms each system gets
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#why-every-mechanism-runs-per-architecture">
+<span class="md-ellipsis">
+      
+        Why every mechanism runs per architecture
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-runtime-handoff">
+<span class="md-ellipsis">
+      
+        The runtime handoff
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#related-pages">
+<span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<nav class="md-tags">
+<span class="md-tag">alsa</span>
+<span class="md-tag">architecture</span>
+<span class="md-tag">audio</span>
+<span class="md-tag">jack</span>
+<span class="md-tag">pipewire</span>
+<span class="md-tag">pulseaudio</span>
+</nav>
+<h1 id="audio">Audio</h1>
+<p>These pages describe how FlatCapsule makes a sandboxed application produce sound on a host whose audio stack it does not control. They describe an architecture rather than a tour of the code. Each page states one idea (what a layer of Linux audio does and what problem it poses for a sandbox). It then describes the <em>shape</em> of FlatCapsule's answer: the work it performs and the reason behind that work. The pages leave out how any one release carries out the work, because the same architecture could take more than one form.</p>
+<p>The reading order runs bottom-up, the way the stack itself gets built. <a href="alsa/">ALSA</a> provides the substrate the kernel speaks. <a href="pulseaudio/">PulseAudio</a> came next as the desktop server that grew on top of it. <a href="pipewire/">PipeWire</a> provides the modern server that absorbed both PulseAudio and JACK. <a href="firmware/">Firmware topology</a> covers the hardware-conditional data a handful of machines need underneath everything. Read this page first, because it defines the one decision and the four mechanisms every other page refers to by name.</p>
+<h2 id="the-decision-that-separates-audio-from-graphics">The decision that separates audio from graphics</h2>
+<p>A GPU driver lives <em>inside</em> the sandbox. Its userspace half speaks directly to the kernel and must match the rootfs it runs against (that covers the whole <a href="../../explanation/">GPU capture problem</a>). Audio works the other way around. That single fact shapes everything here: <strong>the sound server runs on the host while the sandbox carries client libraries and nothing else.</strong></p>
+<p>An application links a client library. That client library connects to the host's server over a UNIX-domain socket. The server alone opens the kernel's sound devices under <code>/dev/snd/</code>. Nothing in the sandbox runs <code>pipewire</code>, <code>pulseaudio</code>, or <code>jackd</code>. FlatCapsule captures no server. It captures the thin client side an application links, plus the handful of pieces those clients load behind their own back, arranged so they can find the host's server.</p>
+<div class="panzoom-box" data-key="shift" id="panzoom0" oncontextmenu="return false;">
+<nav class="panzoom-nav">
+<button class="panzoom-reset panzoom-button">
+<svg class="panzoom-icon" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M125.7 160l50.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L48 224c-17.7 0-32-14.3-32-32L16 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 51.2L97.6 97.6c87.5-87.5 229.3-87.5 316.8 0s87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3s-163.8-62.5-226.3 0L125.7 160z"></path>
+</svg>
+</button><button class="panzoom-max panzoom-button">
+<svg class="panzoom-icon" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 32C14.3 32 0 46.3 0 64l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96z"></path>
+</svg>
+</button><button class="panzoom-min panzoom-button panzoom-hidden">
+<svg class="panzoom-icon" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M160 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96zM32 320c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM352 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 320c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0z"></path>
+</svg>
+</button>
+</nav>
+<div class="mermaid">flowchart TB
+    App["Application (player, browser, game, DAW)"]
+    subgraph Sandbox["Client libraries — captured into the sandbox"]
+      direction LR
+      Pulse["libpulse.so.0"]
+      Asound["libasound.so.2"]
+      Jack["libjack.so.0"]
+      PW["libpipewire-0.3.so.0"]
+    end
+    subgraph Host["Sound server — on the host, never captured"]
+      Server["PipeWire (or legacy PulseAudio / jackd)"]
+    end
+    Kernel["ALSA kernel subsystem (/dev/snd/*)"]
+    HW["Sound card / USB / HDMI / Bluetooth"]
+
+    App --&gt; Sandbox
+    Pulse -- "unix:$XDG_RUNTIME_DIR/pulse/native" --&gt; Host
+    Asound -- "ALSA bridge plugin" --&gt; Host
+    Jack -- "unix:$XDG_RUNTIME_DIR/pipewire-0" --&gt; Host
+    PW -- "unix:$XDG_RUNTIME_DIR/pipewire-0" --&gt; Host
+    Server --&gt; Kernel
+    Kernel --&gt; HW
+</div>
+<div class="panzoom-info-box panzoom-info-box-bottom">
+Hold "Shift" to enable pan &amp; zoom
+</div>
+</div>
+<p>The per-server pages follow from these consequences:</p>
+<ul>
+<li><strong>One server speaks every protocol.</strong> On a modern host, PipeWire answers the PulseAudio protocol, the JACK protocol, and its native protocol from one daemon. A sandbox that carries <code>libpulse.so.0</code> works unchanged against that PipeWire host, against a legacy PulseAudio host, and even against a plain-ALSA host with no server at all. The client library stays identical in every case, and the host alone changes.</li>
+<li><strong>Capture stays the same on every host. The arrangement alone differs.</strong> The libraries that travel stay fixed. What changes per host comes down to which server stays live, and that decides where unaware clients get steered.</li>
+<li><strong>Policy stays on the host.</strong> Codec negotiation, Bluetooth profile switching, and the choice of default device all belong to the host server. From inside the sandbox, a Bluetooth headset looks like another sink reached over the ordinary socket. FlatCapsule captures nothing Bluetooth-specific.</li>
+</ul>
+<h2 id="the-one-fact-every-choice-turns-on-which-server-stays-live">The one fact every choice turns on: which server stays live</h2>
+<p>The host's session decides everything downstream, and that session changes from moment to moment. It comes down to whichever daemon happens to listen right now. FlatCapsule fixes the answer once at the start of the audio work. The verdict then falls into one of three cases:</p>
+<table>
+<thead>
+<tr>
+<th>Live server</th>
+<th>How FlatCapsule recognises it</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PipeWire</strong></td>
+<td>the socket <code>$XDG_RUNTIME_DIR/pipewire-0</code> accepts a connection</td>
+<td>the modern unifier owns the session</td>
+</tr>
+<tr>
+<td><strong>PulseAudio</strong></td>
+<td>PipeWire stays silent, but <code>$XDG_RUNTIME_DIR/pulse/native</code> accepts a connection</td>
+<td>a legacy server owns the session</td>
+</tr>
+<tr>
+<td><strong>Plain ALSA</strong></td>
+<td>neither socket answers</td>
+<td>no server runs, so clients must reach the kernel directly</td>
+</tr>
+</tbody>
+</table>
+<p>The design turns on two details. FlatCapsule judges liveness by whether a socket <em>accepts a connection</em>, never by whether the socket file exists. A crashed daemon leaves its file behind, and trust in that file would falsely announce a dead server. When both real servers answer (they can legitimately coexist), <strong>PipeWire takes precedence</strong>. On such a host PipeWire drives the hardware while PulseAudio provides a compatibility face.</p>
+<h2 id="four-mechanisms">Four mechanisms</h2>
+<p>Everything FlatCapsule does for audio falls into one of four moves. The per-server pages name these moves rather than re-describe them.</p>
+<ul>
+<li><strong>Capture</strong>: bring the host's client library into the per-architecture capsule. The application then links the host's copy and speaks the same protocol the live server expects. Example: FlatCapsule captures <code>libpulse.so.0</code>, so a media player reaches the host's PulseAudio socket instead of a bundled client talking to a socket that may not exist.</li>
+<li><strong>Relocation</strong>: move the plugins a client loads <em>by name at runtime</em> into the sub-directory its loader searches. These plugins appear in no dependency record because nothing links them and they open on demand. Capture deposits them flat alongside everything else where their loader will not look. Relocation moves them to where they become reachable rather than present and nothing more.</li>
+<li><strong>Redirect</strong>: write a small configuration drop-in that re-points the system's <em>default</em> device at the live server, so an application that asks for "default" expecting hardware ends up routed to the server without a change to the application. Example, on a PipeWire host: <code>pcm.!default { type pipewire }</code>.</li>
+<li><strong>Mirror</strong>: reproduce a host data tree (device profiles, server configuration, firmware) as symlinks that point back at the originals through the path where the consumer mounts the host, so the data stays current and never duplicates. When the host has no such tree, FlatCapsule mirrors nothing and reports the absence rather than conjuring an empty tree.</li>
+</ul>
+<h2 id="which-mechanisms-each-system-gets">Which mechanisms each system gets</h2>
+<p>Each system gets its own set of mechanisms, and that asymmetry forms the design. A page exists to explain why a system gets the mechanisms it does and why it does not get the others.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>What FlatCapsule does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="alsa/"><strong>ALSA</strong></a></td>
+<td>capture the client library, move its bridge plugins into place, emit the default-device redirect, and mirror its data tree</td>
+</tr>
+<tr>
+<td><a href="pulseaudio/"><strong>PulseAudio</strong></a></td>
+<td>capture the client family and provide the redirect template when it runs live, with no plugins and no data tree</td>
+</tr>
+<tr>
+<td><a href="pipewire/"><strong>PipeWire</strong></a></td>
+<td>capture the client library, move its support plugins into place, provide the redirect template when live, and mirror its data tree</td>
+</tr>
+<tr>
+<td><strong>JACK</strong> (on the <a href="pipewire/#jack">PipeWire</a> page)</td>
+<td>capture the client library and nothing else, reached through whichever server impersonates it</td>
+</tr>
+<tr>
+<td><a href="firmware/"><strong>Firmware topology (SOF)</strong></a></td>
+<td>mirror the host's audio-DSP topology tree, on the handful of machines that have one</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-every-mechanism-runs-per-architecture">Why every mechanism runs per architecture</h2>
+<p>Much audio software (Wine and most Windows games above all) runs 32-bit, and a 32-bit process loads 32-bit libraries from a separate search path. Capture, relocation, and mirroring happen once per architecture the host carries, not once in total. FlatCapsule skips a plugin that exists for 64-bit but not for the secondary architecture, rather than treating it as an error. When a host carries no libraries for an architecture, workloads of that architecture cannot have audio, because nothing exists to capture.</p>
+<h2 id="the-runtime-handoff">The runtime handoff</h2>
+<p>FlatCapsule produces the capsule and launches nothing. For the captured stack to reach the host, the consumer that reads the <a href="../spec/generate/">manifest</a> must bind the host's server sockets and kernel device nodes into the sandbox. Those nodes include <code>$XDG_RUNTIME_DIR/pulse/native</code>, <code>$XDG_RUNTIME_DIR/pipewire-0</code>, <code>/dev/snd/</code>, and <code>/proc/asound/</code>. That binding rests with the consumer and belongs to the rest of the <a href="../../explanation/resolver-consumer-contract/">resolver-consumer contract</a>. These pages stop at what the capsule contains.</p>
+<!-- vale off -->
+<!-- vale on -->
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li>Architecture / Audio / <strong><a href="pipewire/">PipeWire</a></strong> — PipeWire provides the modern answer that replaced everything above ALSA at once. Since around 2021 it has provided the default sound server across most major distributions,...<br/><span class="md-tag md-tag--matched">architecture</span> <span class="md-tag md-tag--matched">audio</span> <span class="md-tag md-tag--matched">pipewire</span> <span class="md-tag md-tag--matched">jack</span></li>
+<li>Architecture / Audio / <strong><a href="alsa/">ALSA</a></strong> — ALSA provides the layer the kernel speaks. Every other piece of Linux audio reaches the hardware through it in the end, and on a machine with no sound server it provides the...<br/><span class="md-tag md-tag--matched">architecture</span> <span class="md-tag md-tag--matched">audio</span> <span class="md-tag md-tag--matched">alsa</span></li>
+<li>Architecture / Audio / <strong><a href="firmware/">Firmware topology (SOF)</a></strong> — A handful of machines do not mix audio in the CPU at all. Laptops built around recent Intel chipsets carry an on-board audio DSP, a small dedicated processor, which the Sound...<br/><span class="md-tag md-tag--matched">architecture</span> <span class="md-tag md-tag--matched">audio</span> <span class="md-tag md-tag--matched">alsa</span></li>
+</ul>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.code.select", "content.code.annotate", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+<script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="../../assets/javascripts/panzoom.min.js"></script>
+<script src="../../assets/javascripts/zoompan.js"></script>
+<script type="module">import mermaid from "https://unpkg.com/mermaid@10.4.0/dist/mermaid.esm.min.mjs";
+mermaid.initialize({});</script></body>
+</html>
