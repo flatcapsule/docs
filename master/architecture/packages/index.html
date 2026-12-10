@@ -1,0 +1,2323 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://flatcapsule.github.io/docs/master/architecture/packages/">
+      
+      
+        <link rel="prev" href="../../explanation/resolver-consumer-contract/">
+      
+      
+        <link rel="next" href="../spec/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Packages - FlatCapsule</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/panzoom.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <style>.md-typeset .md-tag.md-tag--matched{background-color:var(--md-accent-fg-color,#448aff);color:#fff}</style><meta name="panzoom-theme" content="material">
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid", ".drawio"], "initial_zoom_level": 1.0}'> </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#packages" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="FlatCapsule" class="md-header__button md-logo" aria-label="FlatCapsule" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FlatCapsule
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Packages
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/flatcapsule/flatcapsule" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="FlatCapsule" class="md-nav__button md-logo" aria-label="FlatCapsule" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    FlatCapsule
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/flatcapsule/flatcapsule" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/run-vkcube/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run vkcube with the GPU Capsule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/run-firefox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run Firefox with the Audio Capsule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explanation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/seed-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seed Assembly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/discovering-the-closure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discovering the closure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/per-library-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The per-library model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/comparison-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The comparison pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/glibc-constraint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The glibc constraint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/vulkan-icd-gap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Vulkan ICD gap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/resolver-consumer-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The resolver-consumer contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#command-line-front-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command-Line Front End
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capture-orchestration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capture Orchestration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filesystem-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filesystem Resolution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seed-frontier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seed Frontier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency Discovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shared-library-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared Library Reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#library-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Library Comparison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#abi-capture-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ABI Capture Policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capture-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capture Verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#library-capture-and-emission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Library Capture and Emission
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-architecture-capture-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-Architecture Capture Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vulkan-driver-manifest-rewrite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vulkan Driver Manifest Rewrite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audio-arrangement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audio Arrangement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inter-stage-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inter-Stage Records
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Manifest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#host-inspection-without-writes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host Inspection Without Writes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#domain-agnostic-mechanics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domain-Agnostic Mechanics
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spec
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Spec
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spec/generate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generating a Capsule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spec/analyze-gpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyzing the GPU Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spec/analyze-audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyzing the Audio Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Audio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audio/alsa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ALSA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audio/pulseaudio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PulseAudio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audio/pipewire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PipeWire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audio/firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware topology (SOF)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/portability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bundle formats
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bundle formats
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/bundle-formats/appimage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AppImage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/bundle-formats/flatpak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flatpak
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/bundle-formats/snap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Snap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux primitives
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux primitives
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/linux-primitives/dynamic-linker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The dynamic linker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/linux-primitives/mount-namespaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mount namespaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/linux-primitives/user-namespaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User namespaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Libraries
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Libraries
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/libraries/video-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#command-line-front-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command-Line Front End
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capture-orchestration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capture Orchestration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filesystem-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filesystem Resolution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seed-frontier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seed Frontier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency Discovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shared-library-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared Library Reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#library-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Library Comparison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#abi-capture-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ABI Capture Policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capture-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capture Verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#library-capture-and-emission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Library Capture and Emission
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-architecture-capture-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-Architecture Capture Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vulkan-driver-manifest-rewrite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vulkan Driver Manifest Rewrite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audio-arrangement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audio Arrangement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inter-stage-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inter-Stage Records
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Manifest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#host-inspection-without-writes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host Inspection Without Writes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#domain-agnostic-mechanics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domain-Agnostic Mechanics
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="packages">Packages</h1>
+<p>FlatCapsule captures two host userspace stacks (the GPU drivers paired to the running kernel and the audio clients paired to the live sound server) that a sandboxed application cannot freeze a bundled copy of. It reads the host and the bundled root filesystem side by side. It weighs each library on both sides and lays down a per-architecture tree of host-pointing symlinks. It then writes a manifest a separate consumer later reads to perform the binds. The code divides into modules that follow the run as a pipeline. A command-line edge, a shared immutable run context, an orchestrator, then a chain of discovery → comparison → capture stages flanked by GPU and audio finishing passes, with reference data, filesystem resolution, capture policy, inter-stage records, the output schema, an inspection mode that changes nothing, and a thin domain-agnostic tier underneath.</p>
+<h2 id="command-line-front-end">Command-Line Front End</h2>
+<p>Turns the words the operating system hands the program into a validated statement of the request, then drives the matching work to its end.</p>
+<p><em>Source: <code>src/cli/</code> (<code>parser.rs</code>, <code>executor.rs</code>), <code>src/main.rs</code></em></p>
+<p><strong>Invocation grammar and surface validation</strong></p>
+<p>Owns the exact shape every run may take, from the operation and its options and defaults through the light checking that the words alone can settle before any code touches a filesystem. Its responsibility ends the moment a decision needs the host or rootfs to resolve.</p>
+<p><strong>Operation dispatch</strong></p>
+<p>Takes the settled intent and surrenders the run to the behaviour that belongs to it: building the immutable run context for a real capture, or steering an inspection that changes nothing to its diagnostics and handing each result to the shared renderer. It chooses among the pipelines and supplies their inputs. It performs none of the work itself.</p>
+<p><strong>Process edge</strong></p>
+<p>The outermost translation between a line of words and a single exit status, turning a failure into a legible message on the error stream rather than a stack trace.</p>
+<h2 id="run-context">Run Context</h2>
+<p>Holds the settled, immutable facts of one capture (where the host lives, where the bundled rootfs lives, where output goes, and the sandbox-side prefix the consumer will expose the host at) in one shared home, so every stage consults them instead of passing the same paths hand to hand.</p>
+<p><em>Source: <code>src/env.rs</code></em></p>
+<p><strong>Validated coordinate set</strong></p>
+<p>Confirms the host and rootfs exist and holds the sandbox-side prefix to an absolute well-formed value. It brings the output location into existence, so every later phase can trust the four coordinates without re-checking them.</p>
+<p><strong>Per-architecture narrowing</strong></p>
+<p>Yields a borrowing view that pairs the shared coordinates with one architecture, so the per-architecture stages hold the view instead of the bare context. Holding it proves an architecture sits in scope, so the question "which architecture?" always has an answer and can never arrive too soon. The cross-architecture stages have no single architecture to name, and they read the shared context as it stands.</p>
+<p><strong>Resolution-view vending</strong></p>
+<p>The narrowed view hands out a host-side and a rootfs-side view of the filesystem already scoped for its architecture, so the discovery and capture stages reach the filesystem through one door rather than each carrying a root path and an architecture around. The context owns the coordinates, and every view borrows them.</p>
+<h2 id="capture-orchestration">Capture Orchestration</h2>
+<p>Conducts one capture run. It sequences the independent phases and carries each one's findings to the next. At the end it folds everything gathered into the description the consumer will read.</p>
+<p><em>Source: <code>src/resolver.rs</code></em></p>
+<p><strong>Run conductor</strong></p>
+<p>Settles up front which entry-point libraries the walks begin from and which architectures the run serves, then runs the phases in the one order their dependencies allow. Capture comes first, because the Vulkan and audio finishing steps both need the capture result. Then each finishing step runs if the request asked for its kind. Then comes the write. It stays thin on knowledge. It knows the shape of the run and nothing about library weighing, ICD rewrites, or server detection.</p>
+<h2 id="architecture-reference">Architecture Reference</h2>
+<p>Holds the settled, static knowledge of every machine the tool serves (each architecture's canonical name, the ELF marking its objects carry, where its loader lives, and where the tool searches for its libraries and audio plugins) together with the roster queries that answer which architectures a request names and which a rootfs can run.</p>
+<p><em>Source: <code>src/arch.rs</code></em></p>
+<p><strong>Supported-architecture roster</strong></p>
+<p>A small fixed body of per-architecture facts with no per-run state, sharable by every stage that must name an architecture.</p>
+<p><strong>Roster queries</strong></p>
+<p>Turning an architecture name from outside into a reference entry and resolving a list of requested architectures (or standing in the whole roster as the default). It also discovers which architectures a rootfs can execute.</p>
+<p><strong>Per-architecture predicates</strong></p>
+<p>Answering, from the static facts alone, whether a file matches this architecture's ELF object and whether a name encountered in a walk identifies this architecture's program loader rather than an ordinary library.</p>
+<h2 id="filesystem-resolution">Filesystem Resolution</h2>
+<p>Resolves a bare library name or a program loader to a concrete file (a question about one architecture within one filesystem tree) scoped to a root and an architecture, with the symlink discipline the host and rootfs trees differ on made an explicit property rather than two near-parallel routines.</p>
+<p><em>Source: <code>src/tree.rs</code></em></p>
+<p><strong>Rooted resolution view</strong></p>
+<p>An architecture projected onto one root, answering two questions. First, where a soname resolves to a real file beneath that root, rejecting any candidate bearing the wrong architecture's marking. Second, where this architecture's loader resolves, following links out into the real filesystem for the host tree or confining them within the root for the rootfs tree. Once a root becomes the world's top, an absolute link must lead back to the root rather than escape to the host.</p>
+<h2 id="seed-frontier">Seed Frontier</h2>
+<p>Names the entry-point library identities each architecture's inventory walk must begin from: the libraries a stack loads at runtime by bare name, which appear in no static dependency record for a walk to follow.</p>
+<p><em>Source: <code>src/seeds.rs</code></em></p>
+<p><strong>Per-kind seed rosters</strong></p>
+<p>The GPU and audio frontiers kept apart so a request for one need not drag in the other, vendor-neutral wherever the host's own driver arrives transitively and explicit wherever the host loads a library by name with no record left behind.</p>
+<p><strong>Capture-kind vocabulary</strong></p>
+<p>The small enumeration of what a capsule can serve, with the merge that lets a combined run cover both closures in a single walk rather than retracing the libraries they share.</p>
+<p><strong>Capture-request set</strong></p>
+<p>The settled form of one run's request. It holds an ordered deduplicated set of kinds that never comes up empty by construction, because asking for nothing means asking for everything. It owns the merged seed frontier and the one-line spelling the progress stream shows. The orchestrator then asks whether the run wants a stack instead of threading a flag per stack.</p>
+<h2 id="dependency-discovery">Dependency Discovery</h2>
+<p>The discovery stage of a capture. Starting from the seed frontier, it expands outward across the host's dependency graph for one architecture until every reachable library turns up.</p>
+<p><em>Source: <code>src/walk/</code> (<code>walker.rs</code>, <code>entry.rs</code>)</em></p>
+<p><strong>Inventory walk</strong></p>
+<p>Performs the closure expansion for one architecture, remembering both the names and the real files already visited so the host's cyclic dependency graph cannot send it looping or listing a library twice. It draws no host-versus-rootfs conclusions. It answers what remains reachable, leaving every keep-or-replace judgement downstream.</p>
+<p><strong>Found-library record</strong></p>
+<p>The single unit crossing the seam to the next stage: a library the walk reached, reduced to the name the loader would match it under and the real host file that name resolved to.</p>
+<h2 id="shared-library-reading">Shared Library Reading</h2>
+<p>The one reader that opens a library file and lifts the facts buried in its object format (its self-declared name, the libraries it needs, the symbols it exports, and the versioned ABI it publishes) into plain values, so the rest of the system stays innocent of the binary format.</p>
+<p><em>Source: <code>src/shared_object.rs</code></em></p>
+<p><strong>Object-format reader</strong></p>
+<p>Concentrates all knowledge of how a library describes itself. It reads the declared name and the dependencies. It collects the exported symbols and the published version namespace. It never loads or runs the code and never touches the file beyond reading its bytes. Alongside the full read it offers a cheap header reading of the architecture marking, so the per-architecture resolution can reject a wrong-architecture candidate without decoding the whole object.</p>
+<h2 id="library-comparison">Library Comparison</h2>
+<p>Weighs a host library against its bundled counterpart objectively, so the capture stage knows which copy it takes. It measures divergence and nothing more. The architecture served, the capture reason, and the consumer's use of the verdict all lie outside its view.</p>
+<p><em>Source: <code>src/compare.rs</code></em></p>
+<p><strong>Ordered comparison chain</strong></p>
+<p>The comparison chain weighs two copies of a library, starting from the strongest angle. It starts with the precise versioned ABI each publishes. It then takes the raw set of symbols each exports. Last comes the version digits in the filenames. Each angle reduces its finding to one signed signal. The signal leans toward the rootfs or toward the host. Otherwise it abstains. Both set-based angles share a single reading of how two name sets differ, so they form one body of logic asked of two different sets.</p>
+<h2 id="abi-capture-policy">ABI Capture Policy</h2>
+<p>Holds the governing knowledge the keep-or-take decision depends on but which stays outside the measuring itself: which libraries form an indivisible set that the run must take or keep whole, and which of a library's published version names reflect a real ABI promise rather than internal churn.</p>
+<p><em>Source: <code>src/policy.rs</code></em></p>
+<p><strong>Indivisible-family policy</strong></p>
+<p>The membership roll of the libraries that bundle and version as one matched set and so may never split across host and rootfs, together with the extra runtime helpers that must travel with the family when the run takes it.</p>
+<p><strong>Version-name significance policy</strong></p>
+<p>The per-library rule that separates the version names worth counting from internal namespaces that shift between releases without signalling any real change, so no copy ever counts as newer merely because its private bookkeeping moved on.</p>
+<h2 id="capture-verdict">Capture Verdict</h2>
+<p>Distils the single plain decision per library pair (keep the bundled copy or reach for the host's) from the comparison chain's separate measurements, because the capture phase needs one answer, not a pile of evidence.</p>
+<p><em>Source: <code>src/decide.rs</code></em></p>
+<p><strong>Pair verdict</strong></p>
+<p>Walks the comparison chain in its order of strength and stops at the first angle that expresses a preference, collapsing every shade of evidence into the one binary fork the capture phase can act on, and falling back to the host when every angle abstains.</p>
+<h2 id="library-capture-and-emission">Library Capture and Emission</h2>
+<p>Where the run makes and acts on the per-library decision for one architecture's inventory. It weighs each reachable library, and where the host wins it leaves a host-pointing link behind for the sandbox loader to follow.</p>
+<p><em>Source: <code>src/capture.rs</code></em></p>
+<p><strong>Per-architecture capture</strong></p>
+<p>Classifies each library and emits a link where the run takes the host copy, while holding the indivisible C-library family aside until the verdict on the C library itself arrives so the whole family settles together rather than risking a process that cannot start. It reports back the libraries the run actually took and the single fact the GPU stage needs next: whether the host's C library came among them.</p>
+<h2 id="per-architecture-capture-pipeline">Per-Architecture Capture Pipeline</h2>
+<p>The per-architecture sequencing that turns one architecture's seed frontier into its finished description. It discovers the reachable host libraries and weighs each against its bundled counterpart. It keeps the host's loader paired with its C library when the run takes that library. Despite living in a module named for the GPU, this path covers general capture rather than GPU capture alone. The orchestrator hands it the merged GPU-and-audio seed frontier and runs it for every capture, so a run that wants audio alone walks the audio seeds through this same pipeline, and the entry it returns carries each architecture's audio plugin-directory locations as well as its library directory and loader override.</p>
+<p><em>Source: <code>src/gpu/</code> (<code>pipeline.rs</code>)</em></p>
+<p><strong>One-architecture pipeline</strong></p>
+<p>Stands up the discovery and capture stages for a single architecture and turns one architecture's seed list into one architecture's finished description plus the set of libraries it took. It handles the sequencing alone. How the run compares two libraries and how a later step binds the result live outside it.</p>
+<h2 id="vulkan-driver-manifest-rewrite">Vulkan Driver Manifest Rewrite</h2>
+<p>The cross-architecture finishing step for the GPU side. It reissues the host's Vulkan installable-client-driver manifests into the output. These manifests name their driver by an absolute host path, and the reissue reduces that path to a bare name so the sandbox's own search resolves it to the captured copy.</p>
+<p><em>Source: <code>src/icd.rs</code></em></p>
+<p><strong>Manifest reissuer</strong></p>
+<p>Rewrites the manifests whose driver the run did take, leaving the rest untouched because the bundled rootfs already advertises those drivers. That timing explains why it must wait until capture across every architecture finishes. The decision uses the pooled set of everything taken.</p>
+<h2 id="audio-arrangement">Audio Arrangement</h2>
+<p>The audio counterpart to the Vulkan finishing step. Once the run decides every architecture, it arranges the captured audio client libraries so a sandboxed application can make sound.</p>
+<p><em>Source: <code>src/audio/</code> (<code>pipeline.rs</code>, <code>server.rs</code>)</em></p>
+<p><strong>Arrangement pass</strong></p>
+<p>Relocates the captured bridge plugins into the sub-directories their loaders search, then writes a default-device redirect that steers unaware ALSA clients at whichever server the host runs. It also mirrors the host's audio data and firmware so the client can find its configuration. The whole shape of the arrangement turns on one fact the application cannot influence: which sound server owns the session.</p>
+<p><strong>Sound-server detection</strong></p>
+<p>The private fact the arrangement turns on, decided behind the facade by probing the session's runtime area for a server that accepts real connections, surfaced to callers as part of what the arrangement reports.</p>
+<h2 id="inter-stage-records">Inter-Stage Records</h2>
+<p>The structured language in which one stage tells the next what it found and did, in place of loose position groupings that say nothing about what each piece means.</p>
+<p><em>Source: <code>src/outcome.rs</code></em></p>
+<p><strong>Hand-off records</strong></p>
+<p>The typed shapes for each seam in the run, covering what one architecture's classification produced, what its whole per-architecture pass came to, and what the audio pass left behind. The orchestrator can then fold each result into the manifest without re-deriving it. These shapes hold plain data, and the work lives in the stages that fill them in.</p>
+<p><strong>Cross-architecture pool</strong></p>
+<p>The one record here that goes beyond plain data. It accumulates every per-architecture pass into the whole-run picture, holding both the finished manifest entries in capture order and the flat set of every host library name taken for any architecture. Its accumulation rule and its membership query live on the record itself rather than in any stage, because pooling stays the record's own invariant. The Vulkan manifest rewrite and the audio arrangement consult it to learn which drivers and plugins the capture took across all architectures.</p>
+<h2 id="output-manifest">Output Manifest</h2>
+<p>The producer side of the contract between capture and launch: one declarative document that states what host userspace the consumer must bind into the sandbox and where, with the one act of writing it to disk.</p>
+<p><em>Source: <code>src/manifest.rs</code></em></p>
+<p><strong>Whole-run summary</strong></p>
+<p>Folds every phase's findings into one serialisable shape, keeping the audio fields absent unless the run captured audio, so an absent field means "this stack went untouched" rather than "captured but empty". It knows nothing of how a bind happens. It states what the run found and leaves consumption to the reader.</p>
+<p><strong>Sound-server schema type</strong></p>
+<p>The enumeration of which server a session talks to, declared here as part of the output contract. The act of detecting which case holds lives with the audio stage that consumes it.</p>
+<h2 id="host-inspection-without-writes">Host Inspection Without Writes</h2>
+<p>The diagnostics a user runs before committing to a capture. It looks at the host as a capture would. It reports which cards sit on the host and which kernel driver and userspace family each implies. It checks whether the expected libraries exist per architecture and which sound server runs live. Yet it takes nothing and writes nothing. It divides along two seams. One seam separates probe from report. The other separates graphics from audio. The one availability probe both report sides share lives apart from either.</p>
+<p><em>Source: <code>src/inspect/</code> (<code>dri.rs</code>, <code>gpu.rs</code>, <code>audio.rs</code>, <code>availability.rs</code>)</em></p>
+<p><strong>Card and userspace probe</strong></p>
+<p>Reads the raw graphics truth the host presents, including a card detected at its device node with its kernel driver and PCI identity, and the vendor userspace world expected to drive it. Each open-source family member owns its own facts. The kernel names reveal it, while the libraries it expects and the name it appears under complete the set. That fact set makes the mapping from a kernel driver to a library list live in one place.</p>
+<p><strong>Graphics report</strong></p>
+<p>Shapes what the probe found into the display-ready record the renderer turns into output (identities as readable text, the userspace world named in words, the per-architecture verdict folded in as a straight projection of the shared availability check).</p>
+<p><strong>Audio report</strong></p>
+<p>Names the live sound server and, per architecture, which audio client libraries the host carries, shaped into its own display-ready record by the same projection.</p>
+<p><strong>Per-architecture availability check</strong></p>
+<p>The single probe both report sides share: for a card's expected libraries or for the audio client set, which the host can actually offer for one architecture and which it cannot.</p>
+<h2 id="domain-agnostic-mechanics">Domain-Agnostic Mechanics</h2>
+<p>A thin tier of pure mechanics that know nothing of graphics or audio. It flattens a result tree into grep-friendly text. It presents a report in whichever of the flat-or-structured forms a caller asked for. It reproduces a host directory as a forest of links so its files stay borrowable from inside the sandbox without copying them.</p>
+<p><em>Source: <code>src/internal/</code> (<code>shout.rs</code>, <code>report.rs</code>, <code>tree_mirror.rs</code>)</em></p>
+<p><strong>Plain-text flattener</strong></p>
+<p>The workspace-wide one-leaf-per-line dotted encoding, told about an already-serialised value tree alone and ignorant of whether that tree describes cards, servers, or anything else.</p>
+<p><strong>Dual-form report renderer</strong></p>
+<p>Presents any serialisable report in the flat form, through the flattener, or as indented structured text, given the scope its keys hang under and the chosen form. One renderer covers every inspection result rather than a pair of print routines per report type.</p>
+<p><strong>Link-forest primitive</strong></p>
+<p>Reproduces a directory's shape under a destination as links pointing back at the originals through the consumer's mount prefix, so host data stays borrowed rather than duplicated. The meaning of any tree stays with the caller.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.code.select", "content.code.annotate", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/panzoom.min.js"></script>
+      
+        <script src="../../assets/javascripts/zoompan.js"></script>
+      
+    
+  </body>
+</html>

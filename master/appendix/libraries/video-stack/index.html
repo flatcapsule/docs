@@ -1,0 +1,1655 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://flatcapsule.github.io/docs/master/appendix/libraries/video-stack/" rel="canonical"/>
+<link href="../../linux-primitives/user-namespaces/" rel="prev"/>
+<link href="../../../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>Video Stack - FlatCapsule</title>
+<link href="../../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../../assets/stylesheets/panzoom.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<style>.md-typeset .md-tag.md-tag--matched{background-color:var(--md-accent-fg-color,#448aff);color:#fff}</style><meta name="panzoom-theme" content="material">
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid", ".drawio"], "initial_zoom_level": 1.0}'> </head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#the-linux-video-stack">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="FlatCapsule" class="md-header__button md-logo" data-md-component="logo" href="../../.." title="FlatCapsule">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            FlatCapsule
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Video Stack
+            
+          </span>
+</div>
+</div>
+</div>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/flatcapsule/flatcapsule" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="FlatCapsule" class="md-nav__button md-logo" data-md-component="logo" href="../../.." title="FlatCapsule">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    FlatCapsule
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/flatcapsule/flatcapsule" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../..">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../tutorial/run-vkcube/">
+<span class="md-ellipsis">
+    
+  
+    Run vkcube with the GPU Capsule
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../tutorial/run-firefox/">
+<span class="md-ellipsis">
+    
+  
+    Run Firefox with the Audio Capsule
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../reference/cli/">
+<span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Explanation
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/seed-assembly/">
+<span class="md-ellipsis">
+    
+  
+    Seed Assembly
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/discovering-the-closure/">
+<span class="md-ellipsis">
+    
+  
+    Discovering the closure
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/per-library-model/">
+<span class="md-ellipsis">
+    
+  
+    The per-library model
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/comparison-pipeline/">
+<span class="md-ellipsis">
+    
+  
+    The comparison pipeline
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/glibc-constraint/">
+<span class="md-ellipsis">
+    
+  
+    The glibc constraint
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/vulkan-icd-gap/">
+<span class="md-ellipsis">
+    
+  
+    The Vulkan ICD gap
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/resolver-consumer-contract/">
+<span class="md-ellipsis">
+    
+  
+    The resolver-consumer contract
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../architecture/packages/">
+<span class="md-ellipsis">
+    
+  
+    Packages
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Spec
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Spec
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../architecture/spec/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../architecture/spec/generate/">
+<span class="md-ellipsis">
+    
+  
+    Generating a Capsule
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../architecture/spec/analyze-gpu/">
+<span class="md-ellipsis">
+    
+  
+    Analyzing the GPU Stack
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../architecture/spec/analyze-audio/">
+<span class="md-ellipsis">
+    
+  
+    Analyzing the Audio Stack
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Audio
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Audio
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../architecture/audio/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../architecture/audio/alsa/">
+<span class="md-ellipsis">
+    
+  
+    ALSA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../architecture/audio/pulseaudio/">
+<span class="md-ellipsis">
+    
+  
+    PulseAudio
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../architecture/audio/pipewire/">
+<span class="md-ellipsis">
+    
+  
+    PipeWire
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../architecture/audio/firmware/">
+<span class="md-ellipsis">
+    
+  
+    Firmware topology (SOF)
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../portability/">
+<span class="md-ellipsis">
+    
+  
+    Portability
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Bundle formats
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Bundle formats
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bundle-formats/appimage/">
+<span class="md-ellipsis">
+    
+  
+    AppImage
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bundle-formats/flatpak/">
+<span class="md-ellipsis">
+    
+  
+    Flatpak
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../bundle-formats/snap/">
+<span class="md-ellipsis">
+    
+  
+    Snap
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Linux primitives
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux primitives
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../linux-primitives/dynamic-linker/">
+<span class="md-ellipsis">
+    
+  
+    The dynamic linker
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../linux-primitives/mount-namespaces/">
+<span class="md-ellipsis">
+    
+  
+    Mount namespaces
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../linux-primitives/user-namespaces/">
+<span class="md-ellipsis">
+    
+  
+    User namespaces
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_6_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Libraries
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_6_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Libraries
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Video Stack
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Video Stack
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-layered-architecture">
+<span class="md-ellipsis">
+      
+        The layered architecture
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-api-surfaces">
+<span class="md-ellipsis">
+      
+        The API surfaces
+      
+    </span>
+</a>
+<nav aria-label="The API surfaces" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vulkan">
+<span class="md-ellipsis">
+      
+        Vulkan
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#opengl-gles-and-egl">
+<span class="md-ellipsis">
+      
+        OpenGL, GLES, and EGL
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#va-api">
+<span class="md-ellipsis">
+      
+        VA-API
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vdpau">
+<span class="md-ellipsis">
+      
+        VDPAU
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nvenc-and-nvdec">
+<span class="md-ellipsis">
+      
+        NVENC and NVDEC
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#egl-and-gbm-in-the-presentation-path">
+<span class="md-ellipsis">
+      
+        EGL and GBM in the presentation path
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-vendor-driver-matrix">
+<span class="md-ellipsis">
+      
+        The vendor driver matrix
+      
+    </span>
+</a>
+<nav aria-label="The vendor driver matrix" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#intel">
+<span class="md-ellipsis">
+      
+        Intel
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#amd">
+<span class="md-ellipsis">
+      
+        AMD
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nvidia-proprietary">
+<span class="md-ellipsis">
+      
+        NVIDIA proprietary
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nouveau-and-nvk">
+<span class="md-ellipsis">
+      
+        Nouveau and NVK
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#software-fallback">
+<span class="md-ellipsis">
+      
+        Software fallback
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-transitive-dependency-surface">
+<span class="md-ellipsis">
+      
+        The transitive dependency surface
+      
+    </span>
+</a>
+<nav aria-label="The transitive dependency surface" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#libdrm-the-kernel-interface">
+<span class="md-ellipsis">
+      
+        libdrm (the kernel interface)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#display-protocols">
+<span class="md-ellipsis">
+      
+        Display protocols
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#compiler-and-language-runtimes">
+<span class="md-ellipsis">
+      
+        Compiler and language runtimes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#compression-elf-and-ffi">
+<span class="md-ellipsis">
+      
+        Compression, ELF, and FFI
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-32-bit-mirror">
+<span class="md-ellipsis">
+      
+        The 32-bit mirror
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#how-each-loader-finds-its-driver">
+<span class="md-ellipsis">
+      
+        How each loader finds its driver
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#why-it-looks-like-this">
+<span class="md-ellipsis">
+      
+        Why it looks like this
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#related-pages">
+<span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-layered-architecture">
+<span class="md-ellipsis">
+      
+        The layered architecture
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-api-surfaces">
+<span class="md-ellipsis">
+      
+        The API surfaces
+      
+    </span>
+</a>
+<nav aria-label="The API surfaces" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vulkan">
+<span class="md-ellipsis">
+      
+        Vulkan
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#opengl-gles-and-egl">
+<span class="md-ellipsis">
+      
+        OpenGL, GLES, and EGL
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#va-api">
+<span class="md-ellipsis">
+      
+        VA-API
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vdpau">
+<span class="md-ellipsis">
+      
+        VDPAU
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nvenc-and-nvdec">
+<span class="md-ellipsis">
+      
+        NVENC and NVDEC
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#egl-and-gbm-in-the-presentation-path">
+<span class="md-ellipsis">
+      
+        EGL and GBM in the presentation path
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-vendor-driver-matrix">
+<span class="md-ellipsis">
+      
+        The vendor driver matrix
+      
+    </span>
+</a>
+<nav aria-label="The vendor driver matrix" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#intel">
+<span class="md-ellipsis">
+      
+        Intel
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#amd">
+<span class="md-ellipsis">
+      
+        AMD
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nvidia-proprietary">
+<span class="md-ellipsis">
+      
+        NVIDIA proprietary
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nouveau-and-nvk">
+<span class="md-ellipsis">
+      
+        Nouveau and NVK
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#software-fallback">
+<span class="md-ellipsis">
+      
+        Software fallback
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-transitive-dependency-surface">
+<span class="md-ellipsis">
+      
+        The transitive dependency surface
+      
+    </span>
+</a>
+<nav aria-label="The transitive dependency surface" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#libdrm-the-kernel-interface">
+<span class="md-ellipsis">
+      
+        libdrm (the kernel interface)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#display-protocols">
+<span class="md-ellipsis">
+      
+        Display protocols
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#compiler-and-language-runtimes">
+<span class="md-ellipsis">
+      
+        Compiler and language runtimes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#compression-elf-and-ffi">
+<span class="md-ellipsis">
+      
+        Compression, ELF, and FFI
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-32-bit-mirror">
+<span class="md-ellipsis">
+      
+        The 32-bit mirror
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#how-each-loader-finds-its-driver">
+<span class="md-ellipsis">
+      
+        How each loader finds its driver
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#why-it-looks-like-this">
+<span class="md-ellipsis">
+      
+        Why it looks like this
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#related-pages">
+<span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<nav class="md-tags">
+<span class="md-tag">appendix</span>
+<span class="md-tag">libraries</span>
+<span class="md-tag">opengl</span>
+<span class="md-tag">vaapi</span>
+<span class="md-tag">video</span>
+<span class="md-tag">vulkan</span>
+</nav>
+<h1 id="the-linux-video-stack">The Linux video stack</h1>
+<p>Every graphical Linux application sits on top of a stack of shared libraries. Those libraries translate high-level API calls into commands the GPU can execute. The stack looks large (a typical Vulkan application loads forty or fifty shared objects before it draws a frame), yet a small set of recurring patterns governs it. This page develops the mental model behind those patterns, so that when you encounter an unfamiliar library name you can place it at once: its purpose, why it exists and which libraries depend on it.</p>
+<hr/>
+<h2 id="the-layered-architecture">The layered architecture</h2>
+<p>Linux exposes the GPU through four layers. From top to bottom:</p>
+<ol>
+<li>
+<p><strong>The application</strong> links against one or more high-level API libraries (Vulkan for 3D rendering and compute, OpenGL for legacy 3D and CAD, VA-API for hardware video decode).</p>
+</li>
+<li>
+<p>Each of those API libraries acts as a <strong>loader</strong>. It does not carry the API itself. Instead it discovers and <code>dlopen</code>s a vendor-specific <strong>user-mode driver</strong> and forwards every call to it. For Vulkan the driver goes by the name ICD (Installable Client Driver). OpenGL calls its driver a DRI driver, and VA-API calls its driver a backend.</p>
+</li>
+<li>
+<p>The user-mode driver talks to the <strong>kernel</strong> through DRM (Direct Rendering Manager). The kernel side carries one module per GPU vendor: <code>i915</code> or <code>xe</code> for Intel, <code>amdgpu</code> for AMD, <code>nvidia</code> or <code>nouveau</code> for NVIDIA.</p>
+</li>
+<li>
+<p>The kernel drives the <strong>hardware</strong>. It handles display modes, command-buffer submission, and GPU memory.</p>
+</li>
+</ol>
+<div class="panzoom-box" data-key="shift" id="panzoom0" oncontextmenu="return false;">
+<nav class="panzoom-nav">
+<button class="panzoom-reset panzoom-button">
+<svg class="panzoom-icon" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M125.7 160l50.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L48 224c-17.7 0-32-14.3-32-32L16 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 51.2L97.6 97.6c87.5-87.5 229.3-87.5 316.8 0s87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3s-163.8-62.5-226.3 0L125.7 160z"></path>
+</svg>
+</button><button class="panzoom-max panzoom-button">
+<svg class="panzoom-icon" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 32C14.3 32 0 46.3 0 64l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96z"></path>
+</svg>
+</button><button class="panzoom-min panzoom-button panzoom-hidden">
+<svg class="panzoom-icon" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M160 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96zM32 320c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM352 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 320c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0z"></path>
+</svg>
+</button>
+</nav>
+<div class="mermaid">flowchart TB
+    App["Application (game, browser, video player)"]
+
+    subgraph APIs["Loaders (one per API)"]
+      direction LR
+      Vk["libvulkan.so.1"]
+      GL["libGL.so.1 / libGLX.so.0 / libEGL.so.1"]
+      VA["libva.so.2"]
+      VP["libvdpau.so.1"]
+    end
+
+    subgraph UMD["User-mode drivers (per vendor)"]
+      direction LR
+      ICDs["Vulkan ICDs (radv / anv / nvidia / lvp)"]
+      DRI["DRI drivers (iris / radeonsi / nouveau / swrast)"]
+      VAdrv["VA-API backends (iHD / i965 / radeonsi / nvidia)"]
+    end
+
+    Kernel["DRM / KMS kernel modules (i915, amdgpu, nvidia, nouveau)"]
+    HW["GPU hardware"]
+
+    App --&gt; APIs
+    Vk --&gt; ICDs
+    GL --&gt; DRI
+    VA --&gt; VAdrv
+    VP --&gt; VAdrv
+    UMD --&gt; Kernel
+    Kernel --&gt; HW
+</div>
+<div class="panzoom-info-box panzoom-info-box-bottom">
+Hold "Shift" to enable pan &amp; zoom
+</div>
+</div>
+<p>This model explains almost every
+"graphics does not work" situation:</p>
+<ul>
+<li><strong>A loader without a driver does nothing.</strong> Installing <code>libvulkan.so.1</code> does not give an application Vulkan. The loader needs at least one ICD that can talk to actual hardware.</li>
+<li><strong>A driver without the matching kernel module does nothing.</strong> The user-mode driver expects a specific kernel-side counterpart. Mesa's <code>radeonsi</code> needs the <code>amdgpu</code> kernel module. NVIDIA's user-mode libraries need the <code>nvidia</code> kernel module of the exact same release.</li>
+<li><strong>Drivers vary by vendor.</strong> "GPU support" does not come as one package. It means a per-vendor user-mode driver selected at runtime based on the hardware present. A root filesystem that bundles every Mesa driver supports Intel, AMD, and Nouveau on any machine, because the loader picks the right one.</li>
+</ul>
+<hr/>
+<h2 id="the-api-surfaces">The API surfaces</h2>
+<p>Every graphics and video API on Linux follows the same loader/driver pattern. The application links against a loader shared object. The driver comes as a separate shared object that the loader discovers and <code>dlopen</code>s at runtime.</p>
+<h3 id="vulkan">Vulkan</h3>
+<p>Vulkan provides the modern 3D rendering and compute API. New games, GPU compute tools, and any application that needs explicit control over GPU scheduling and memory target it first.</p>
+<p>The <strong>loader</strong> lives in <code>libvulkan.so.1</code>. An application links it directly and calls <code>vkCreateInstance</code> as its first Vulkan operation. The loader discovers every ICD installed on the system and asks each one which physical devices it can drive. It then presents the union to the application.</p>
+<p>An <strong>ICD</strong> denotes a shared object that carries the Vulkan API for one vendor or GPU family. The loader finds ICDs by scanning for JSON manifest files in three directories, in order: <code>/usr/share/vulkan/icd.d/</code>, <code>/etc/vulkan/icd.d/</code>, and <code>${XDG_CONFIG_HOME}/vulkan/icd.d/</code> (defaulting to <code>~/.config/vulkan/icd.d/</code>). It parses every <code>.json</code> file in these directories. The key field, <code>library_path</code>, names the ICD shared object:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-0-1"><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>
+</span><span id="__span-0-2"><a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="w">    </span><span class="nt">"ICD"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-3"><a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">        </span><span class="nt">"api_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.3.230"</span><span class="p">,</span>
+</span><span id="__span-0-4"><a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="w">        </span><span class="nt">"library_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/usr/lib/x86_64-linux-gnu/libvulkan_radeon.so"</span>
+</span><span id="__span-0-5"><a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-0-6"><a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="w">    </span><span class="nt">"file_format_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span>
+</span><span id="__span-0-7"><a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>The loader <code>dlopen</code>s each <code>library_path</code>, calls into the ICD to list physical devices, and aggregates the results. ICDs commonly coexist side by side. A typical Mesa install bundles RADV (AMD), ANV (Intel), NVK (Nouveau), and Lavapipe (software) in the same directory, and the loader lets the application pick.</p>
+<p>Environment variables steer the search. <code>VK_DRIVER_FILES</code> replaces the default search entirely with a colon-separated list of manifest files or directories. <code>VK_ADD_DRIVER_FILES</code> prepends to the default search. The loader ignores both when the process runs under setuid or setgid.</p>
+<h3 id="opengl-gles-and-egl">OpenGL, GLES, and EGL</h3>
+<p>OpenGL remains the legacy 3D API, three decades old and still in use by CAD tools, scientific visualisation, and older games. GLES (OpenGL for Embedded Systems) provides the mobile-targeted subset. EGL supplies the platform-agnostic window-system interface that replaced GLX on Wayland, and headless rendering relies on it.</p>
+<p>On modern Linux all three go through <strong>libglvnd</strong> (the GL Vendor-Neutral Dispatch library). The application links <code>libGL.so.1</code>, <code>libGLX.so.0</code>, <code>libEGL.so.1</code>, or <code>libGLESv2.so.2</code>. These do not contain the real drivers. Each works as a dispatch stub. At runtime libglvnd decides which vendor's driver receives each call, on a per-screen basis. A Mesa driver handles an AMD screen. NVIDIA's proprietary driver handles an NVIDIA screen. Both run in the same process.</p>
+<p>The Mesa drivers live as <strong>DRI drivers</strong> in <code>/usr/lib/${triplet}/dri/</code>. Each comes as a shared object named <code>${name}_dri.so</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>crocus_dri.so         # Intel Gen4-7 (Haswell and earlier)
+</span><span id="__span-1-2"><a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>iris_dri.so           # Intel Gen8+ (Broadwell and later)
+</span><span id="__span-1-3"><a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>radeonsi_dri.so       # AMD GCN and RDNA
+</span><span id="__span-1-4"><a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a>nouveau_dri.so        # NVIDIA open-source
+</span><span id="__span-1-5"><a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a>swrast_dri.so         # software rasteriser (fallback)
+</span><span id="__span-1-6"><a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a>zink_dri.so           # OpenGL-over-Vulkan translation layer
+</span><span id="__span-1-7"><a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a>virtio_gpu_dri.so     # virtualised guest
+</span></code></pre></div>
+<p>The libglvnd loader picks a DRI driver by matching the GPU's PCI vendor and device ID against the drivers present, then <code>dlopen</code>s the match. <code>LIBGL_DRIVERS_PATH</code> overrides the search directory, and <code>MESA_LOADER_DRIVER_OVERRIDE</code> forces a specific driver.</p>
+<p>NVIDIA's proprietary driver bundles no DRI driver. Instead it provides <code>libGLX_nvidia.so.0</code> and <code>libEGL_nvidia.so.0</code>, which register themselves with libglvnd as vendor providers. When you set <code>__GLX_VENDOR_LIBRARY_NAME=nvidia</code> (or when an NVIDIA GPU owns the screen), libglvnd dispatches GLX calls to the NVIDIA provider instead of to a DRI driver.</p>
+<h3 id="va-api">VA-API</h3>
+<p>VA-API (Video Acceleration API) provides the modern interface for hardware video decode and encode, covering H.264, H.265, AV1, and VP9. Browsers, media players, and video transcoders use it.</p>
+<p>The <strong>loader</strong> lives in <code>libva.so.2</code>, plus backend connectors that let the loader work across display protocols: <code>libva-drm.so.2</code> (kernel-direct), <code>libva-x11.so.2</code>, <code>libva-wayland.so.2</code>. The <strong>drivers</strong> live alongside the DRI drivers in <code>/usr/lib/${triplet}/dri/</code> and follow the naming convention <code>${name}_drv_video.so</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Driver file</th>
+<th>Hardware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iHD_drv_video.so</code></td>
+<td>Intel Broadwell and later (the modern Intel VA-API driver)</td>
+</tr>
+<tr>
+<td><code>i965_drv_video.so</code></td>
+<td>Intel Gen4 to 7.5 (legacy, for Haswell and earlier)</td>
+</tr>
+<tr>
+<td><code>radeonsi_drv_video.so</code></td>
+<td>AMD Radeon (provided by Mesa)</td>
+</tr>
+<tr>
+<td><code>nouveau_drv_video.so</code></td>
+<td>Nouveau (limited support)</td>
+</tr>
+<tr>
+<td><code>nvidia_drv_video.so</code></td>
+<td>NVIDIA proprietary (decode support, from the <code>nvidia-vaapi-driver</code> project)</td>
+</tr>
+</tbody>
+</table>
+<p>Whenever the system holds both <code>iHD</code> and <code>i965</code>, libva prefers <code>iHD</code> for any GPU it supports. <code>LIBVA_DRIVER_NAME</code> forces a specific driver, and <code>LIBVA_DRIVERS_PATH</code> overrides the search directory.</p>
+<h3 id="vdpau">VDPAU</h3>
+<p>VDPAU (Video Decode and Presentation API for Unix) predates VA-API. It works on X11 alone, handles decode alone, and originated at NVIDIA. The loader lives in <code>libvdpau.so.1</code>, and drivers live under <code>/usr/lib/vdpau/</code> as <code>libvdpau_${name}.so.1</code>. Modern applications use VA-API instead. VDPAU remains for legacy software like older mpv and XBMC builds.</p>
+<h3 id="nvenc-and-nvdec">NVENC and NVDEC</h3>
+<p>NVIDIA exposes hardware encode and decode through two dedicated libraries that bypass the loader/driver pattern entirely. <code>libnvidia-encode.so.1</code> provides NVENC (encode), and <code>libnvcuvid.so.1</code> provides NVDEC (decode, formerly called CUVID). Applications link them directly. No loader finds them, and no manifest or discovery mechanism plays a part. FFmpeg's <code>h264_nvenc</code> and <code>hevc_nvenc</code> codecs use NVENC, and <code>h264_cuvid</code> uses NVDEC. Both belong to the proprietary NVIDIA driver bundle and come alongside the kernel module.</p>
+<h3 id="egl-and-gbm-in-the-presentation-path">EGL and GBM in the presentation path</h3>
+<p>On modern Linux the path from a rendered frame to a visible window goes through EGL and GBM. <code>libEGL.so.1</code> (dispatched through libglvnd, like OpenGL) creates rendering surfaces tied to platform windows. <code>libgbm.so.1</code> (Generic Buffer Management) allocates GPU buffers without tying them to a specific display server. Wayland compositors, direct-to-KMS applications, and any application that needs to exchange GPU buffers with a display server without going through X11 all rely on it.</p>
+<p>Both come alongside Mesa. On NVIDIA systems the proprietary driver provides its own <code>libEGL_nvidia.so.0</code> (registered with libglvnd) and its own GBM library (<code>libnvidia-egl-gbm.so.1</code>).</p>
+<hr/>
+<h2 id="the-vendor-driver-matrix">The vendor driver matrix</h2>
+<p>The user-mode drivers that exist for each combination of vendor and API form a fixed matrix. Understanding it makes the difference between a root filesystem where graphics work on every machine and one where they work on the developer's machine alone.</p>
+<h3 id="intel">Intel</h3>
+<p>Intel's GPU drivers remain entirely open-source and live in Mesa. Coverage splits across hardware generations because Intel's GPU architecture changed between generations.</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Driver</th>
+<th>Hardware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenGL</td>
+<td><code>iris_dri.so</code></td>
+<td>Broadwell (Gen8) and later</td>
+</tr>
+<tr>
+<td>OpenGL</td>
+<td><code>crocus_dri.so</code></td>
+<td>Haswell and earlier (Gen4 to 7.5)</td>
+</tr>
+<tr>
+<td>Vulkan</td>
+<td><code>libvulkan_intel.so</code> (ANV)</td>
+<td>Skylake (Gen9) and later</td>
+</tr>
+<tr>
+<td>Vulkan</td>
+<td><code>libvulkan_intel_hasvk.so</code> (HasVK)</td>
+<td>Broadwell / Haswell (Gen8)</td>
+</tr>
+<tr>
+<td>VA-API</td>
+<td><code>iHD_drv_video.so</code></td>
+<td>Broadwell and later</td>
+</tr>
+<tr>
+<td>VA-API</td>
+<td><code>i965_drv_video.so</code></td>
+<td>Gen4 to 7.5</td>
+</tr>
+</tbody>
+</table>
+<p>Hardware up to Tiger Lake uses the <code>i915</code> kernel module. Lunar Lake and later use <code>xe</code>. Bundling every Intel Mesa driver covers every Intel GPU made since 2006.</p>
+<h3 id="amd">AMD</h3>
+<p>AMD's open-source stack also lives in Mesa. The modern driver set targets GCN (Graphics Core Next, 2012) and later hardware through the <code>amdgpu</code> kernel module.</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Driver</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenGL</td>
+<td><code>radeonsi_dri.so</code></td>
+<td>GCN 1 and later (Radeon HD 7000 series, 2012+)</td>
+</tr>
+<tr>
+<td>OpenGL (legacy)</td>
+<td><code>r600_dri.so</code></td>
+<td>Pre-GCN hardware (HD 2000 to 6000)</td>
+</tr>
+<tr>
+<td>Vulkan</td>
+<td><code>libvulkan_radeon.so</code> (RADV)</td>
+<td>The Mesa RADV driver, the default and recommended AMD Vulkan driver</td>
+</tr>
+<tr>
+<td>VA-API</td>
+<td><code>radeonsi_drv_video.so</code></td>
+<td>Provided by Mesa Gallium</td>
+</tr>
+<tr>
+<td>VDPAU</td>
+<td><code>libvdpau_radeonsi.so.1</code></td>
+<td>Provided by Mesa Gallium</td>
+</tr>
+</tbody>
+</table>
+<p>AMD also published <strong>AMDVLK</strong>, their own open-source Vulkan driver, but AMD discontinued it in 2025. RADV now acts as the canonical AMD Vulkan driver on Linux.</p>
+<h3 id="nvidia-proprietary">NVIDIA proprietary</h3>
+<p>NVIDIA's proprietary driver comes as a monolithic bundle. One release contains every userspace library, and that release must match the loaded <code>nvidia</code> kernel module.</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Library</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenGL / GLX</td>
+<td><code>libGLX_nvidia.so.0</code></td>
+<td>Registers with libglvnd. libglvnd dispatches to it when <code>__GLX_VENDOR_LIBRARY_NAME=nvidia</code> or when an NVIDIA GPU owns the screen</td>
+</tr>
+<tr>
+<td>OpenGL core</td>
+<td><code>libnvidia-glcore.so.${ver}</code></td>
+<td>Internal; pulled in by libGLX_nvidia</td>
+</tr>
+<tr>
+<td>EGL</td>
+<td><code>libEGL_nvidia.so.0</code></td>
+<td>Registers with libglvnd as the EGL vendor</td>
+</tr>
+<tr>
+<td>Vulkan</td>
+<td><code>libGLX_nvidia.so.0</code></td>
+<td>The same shared object works as both the GLX provider and the Vulkan ICD. The ICD manifest at <code>/usr/share/vulkan/icd.d/nvidia_icd.json</code> points <code>library_path</code> at this file</td>
+</tr>
+<tr>
+<td>EGL/Wayland</td>
+<td><code>libnvidia-egl-wayland.so.1</code></td>
+<td>Required for Wayland compositors talking to NVIDIA hardware</td>
+</tr>
+<tr>
+<td>GBM</td>
+<td><code>libnvidia-egl-gbm.so.1</code></td>
+<td>NVIDIA's GBM library</td>
+</tr>
+<tr>
+<td>NVENC</td>
+<td><code>libnvidia-encode.so.1</code></td>
+<td>Hardware video encode</td>
+</tr>
+<tr>
+<td>NVDEC</td>
+<td><code>libnvcuvid.so.1</code></td>
+<td>Hardware video decode</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td><code>libcuda.so.1</code></td>
+<td>GPU compute; also required internally by NVENC and NVDEC</td>
+</tr>
+</tbody>
+</table>
+<p>Because the kernel module and userspace libraries must match by exact release, container images typically leave NVIDIA libraries out. Instead the container runtime binds the host's NVIDIA libraries into the container at startup. The container image provides the API loaders (<code>libvulkan.so.1</code>, libglvnd, <code>libva.so.2</code>) and the software-fallback ICDs. NVIDIA's drivers arrive from the host.</p>
+<h3 id="nouveau-and-nvk">Nouveau and NVK</h3>
+<p>The open-source NVIDIA stack lives in Mesa. The OpenGL driver comes as <code>nouveau_dri.so</code>. The Vulkan driver, <strong>NVK</strong>, arrives as <code>libvulkan_nouveau.so</code> with its manifest at <code>/usr/share/vulkan/icd.d/nouveau_icd.${arch}.json</code>. NVK requires the open-source <code>nouveau</code> kernel module (or the newer <code>nvidia-open</code> modules on Turing and later GPUs) and carries a functional limitation: it cannot reclock the GPU without signed firmware, so performance on consumer hardware falls below the proprietary driver. It works for desktop compositing and light 3D on Turing-and-newer GPUs where the <code>nvidia-open</code> kernel modules exist.</p>
+<h3 id="software-fallback">Software fallback</h3>
+<p>Every Mesa install bundles two software drivers that run on the CPU:</p>
+<ul>
+<li><code>swrast_dri.so</code>: the legacy software rasteriser used by libGL when no hardware DRI driver matches. It runs slow but correct, and it ensures OpenGL applications at least start.</li>
+<li><code>libvulkan_lvp.so</code> (Lavapipe) provides a software Vulkan driver with its manifest at <code>/usr/share/vulkan/icd.d/lvp_icd.${arch}.json</code>. It proves capable, and people commonly use it in CI, in containers without GPU passthrough, and for headless rendering.</li>
+</ul>
+<p>Bundling the software fallbacks costs a handful of megabytes and guarantees that every application can at least initialise, which turns "no GPU detected" from a crash into a diagnosable condition.</p>
+<hr/>
+<h2 id="the-transitive-dependency-surface">The transitive dependency surface</h2>
+<p>The GPU stack pulls in libraries that do not themselves serve GPU work. It pulls them in because the user-mode drivers link them, and understanding why each one appears makes the full dependency graph legible.</p>
+<h3 id="libdrm-the-kernel-interface">libdrm (the kernel interface)</h3>
+<p><code>libdrm.so.2</code> provides the userspace side of the DRM subsystem. Every user-mode driver links it because DRM ioctls on <code>/dev/dri/cardN</code> and <code>/dev/dri/renderDN</code> carry its command buffer submissions, framebuffer allocations, and display connector queries, and libdrm wraps those ioctls in C functions. Vendor-specific sub-libraries (<code>libdrm_amdgpu.so.1</code>, <code>libdrm_intel.so.1</code>, <code>libdrm_nouveau.so.2</code>, <code>libdrm_radeon.so.1</code>) provide higher-level wrappers for each vendor's ioctl surface.</p>
+<h3 id="display-protocols">Display protocols</h3>
+<p>The GPU driver renders frames, but a frame does nothing without a window to put it in. The display-protocol libraries bridge the two:</p>
+<ul>
+<li><strong>X11</strong>: <code>libX11.so.6</code>, <code>libxcb.so.1</code>, and a family of extension libraries (<code>libxcb-dri3.so.0</code>, <code>libxcb-present.so.0</code>, <code>libxcb-randr.so.0</code>, <code>libxcb-sync.so.1</code>, <code>libxcb-xfixes.so.0</code>, <code>libX11-xcb.so.1</code>, <code>libXext.so.6</code>, <code>libXfixes.so.3</code>). These enter the closure when the application or the driver uses X11 for presentation. The Vulkan WSI layer links <code>libxcb.so.1</code> directly for <code>VK_KHR_xcb_surface</code>.</li>
+<li><strong>Wayland</strong>: <code>libwayland-client.so.0</code>. The Vulkan WSI layer links this for <code>VK_KHR_wayland_surface</code>, and EGL links it for <code>EGL_EXT_platform_wayland</code>.</li>
+</ul>
+<p>A root filesystem that carries Wayland libraries alone and no X11 ones will fail to run X11 applications, and vice versa. Bundling both gives the safe default.</p>
+<h3 id="compiler-and-language-runtimes">Compiler and language runtimes</h3>
+<p>Mesa's user-mode drivers compile shaders at runtime. The compiler infrastructure they use pulls in a deep chain:</p>
+<ul>
+<li><strong>libLLVM.so</strong> provides the shader compiler backend for Mesa's Gallium drivers (radeonsi, crocus, iris, nouveau). The versioned SONAME (<code>libLLVM.so.19.1</code>) reflects the LLVM release that Mesa builds against.</li>
+<li><strong>libstdc++.so.6</strong>: LLVM uses C++. Every Mesa driver that links LLVM transitively links libstdc++.</li>
+<li><strong>libgcc_s.so.1</strong>: the GCC runtime support library. It arrives alongside libstdc++ for exception-handling and stack-unwinding.</li>
+<li><strong>libc.so.6</strong>: the C library. Every shared object in the stack links it. The glibc version that the Mesa drivers build against determines the oldest <code>GLIBC_*</code> symbol versions the root filesystem must provide.</li>
+</ul>
+<h3 id="compression-elf-and-ffi">Compression, ELF, and FFI</h3>
+<p>LLVM's internals pull in three more libraries that round out the closure:</p>
+<ul>
+<li><strong>libzstd.so.1</strong> handles Zstandard compression. LLVM uses it for compressing debug information and for its internal object-file format.</li>
+<li><strong>libelf.so.1</strong>: ELF object-file manipulation. LLVM uses it for reading and writing ELF objects during shader compilation.</li>
+<li><strong>libffi.so.8</strong>: the Foreign Function Interface library. LLVM's JIT infrastructure uses it to generate calls from JIT-compiled code into C functions.</li>
+</ul>
+<p>These libraries stay small but essential. Without <code>libzstd.so.1</code>, libLLVM fails to load, Mesa fails to initialise, and every Vulkan and OpenGL application fails at startup.</p>
+<h3 id="the-32-bit-mirror">The 32-bit mirror</h3>
+<p>Everything described above (every loader, every driver, every transitive dependency) has a 32-bit twin. Wine, Proton, and most Windows games run as 32-bit executables. Such applications link 32-bit libraries, and those libraries require 32-bit versions of <code>libvulkan.so.1</code>, every ICD, every DRI driver, every VA-API backend, libdrm, libwayland-client, libxcb, libLLVM, and libc.</p>
+<p>The 32-bit files live alongside the 64-bit ones in a parallel directory. On Debian and Ubuntu that path reads <code>/usr/lib/i386-linux-gnu/</code>. On Arch, Fedora, and Alpine it reads <code>/usr/lib32/</code>. The layout mirrors the 64-bit one: 32-bit <code>libvulkan.so.1</code> at <code>${triplet32}/libvulkan.so.1</code>, 32-bit ICDs at <code>${triplet32}/libvulkan_radeon.so</code> with manifests at <code>/usr/share/vulkan/icd.d/radeon_icd.i686.json</code>, 32-bit DRI drivers at <code>${triplet32}/dri/</code>. The 32-bit and 64-bit stacks stay independent at the linker level: nothing in the 64-bit tree can fulfill a 32-bit DT_NEEDED.</p>
+<p>A root filesystem that bundles 64-bit Mesa alone cannot run 32-bit Windows games. Wine links 32-bit DXVK, which tries to load 32-bit <code>libvulkan.so.1</code>, which looks for 32-bit ICD manifests and finds none. Multilib provides the prerequisite for Wine and Proton workloads.</p>
+<hr/>
+<h2 id="how-each-loader-finds-its-driver">How each loader finds its driver</h2>
+<p>The loader/driver split depends on the loader finding the right driver at runtime. Every API on Linux solves this with a combination of well-known directories and environment variable overrides.</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Loader</th>
+<th>Search mechanism</th>
+<th>Override</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vulkan</td>
+<td><code>libvulkan.so.1</code></td>
+<td>Scans <code>/usr/share/vulkan/icd.d/</code>, <code>/etc/vulkan/icd.d/</code>, <code>~/.config/vulkan/icd.d/</code> for JSON manifests</td>
+<td><code>VK_DRIVER_FILES</code>, <code>VK_ADD_DRIVER_FILES</code></td>
+</tr>
+<tr>
+<td>OpenGL / EGL</td>
+<td><code>libGL.so.1</code> etc. (libglvnd)</td>
+<td>Matches PCI ID against <code>${name}_dri.so</code> in <code>/usr/lib/${triplet}/dri/</code></td>
+<td><code>LIBGL_DRIVERS_PATH</code>, <code>MESA_LOADER_DRIVER_OVERRIDE</code>, <code>__GLX_VENDOR_LIBRARY_NAME</code></td>
+</tr>
+<tr>
+<td>VA-API</td>
+<td><code>libva.so.2</code></td>
+<td>Probes <code>/usr/lib/${triplet}/dri/</code> for <code>${name}_drv_video.so</code>, matching PCI vendor/device</td>
+<td><code>LIBVA_DRIVER_NAME</code>, <code>LIBVA_DRIVERS_PATH</code></td>
+</tr>
+<tr>
+<td>VDPAU</td>
+<td><code>libvdpau.so.1</code></td>
+<td>Scans <code>/usr/lib/vdpau/</code> for <code>libvdpau_${name}.so.1</code></td>
+<td><code>VDPAU_DRIVER</code>, <code>VDPAU_DRIVER_PATH</code></td>
+</tr>
+<tr>
+<td>NVENC / NVDEC</td>
+<td>(linked directly)</td>
+<td>No loader sits in the path, and applications link <code>libnvidia-encode.so.1</code> and <code>libnvcuvid.so.1</code> directly</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>*_DRIVER_FILES</code> and <code>*_DRIVERS_PATH</code> variables have no effect under setuid and setgid.</p>
+<hr/>
+<h2 id="why-it-looks-like-this">Why it looks like this</h2>
+<p>The Linux video stack owes its shape to three forces that acted on it over decades.</p>
+<p>The first concerns the <strong>hardware diversity problem</strong>. No "standard GPU" exists. The loader/driver split supplies the answer. It gives one loader per API, one vendor driver per GPU family, and a loader that discovers the right driver at runtime. The Vulkan ICD manifest format, the libglvnd dispatch table, and the VA-API driver directory offer three independent expressions of the same idea.</p>
+<p>The second concerns the <strong>kernel boundary</strong>. Linux draws a hard line at the syscall interface. The kernel owns the hardware, and userspace asks it for access. DRM provides the GPU-specific expression of that boundary. Every user-mode driver, whatever the vendor, submits work through the same DRM ioctls on the same <code>/dev/dri/renderD*</code> device nodes. The kernel module and the user-mode driver must match because they speak a private protocol through ioctl numbers and struct layouts that stay outside ABI stability across versions.</p>
+<p>The third concerns <strong>legacy layering</strong>. OpenGL dates back three decades, and VDPAU appeared when X11 held the sole display-server role. These APIs persist because too much software depends on them, yet they coexist with newer APIs (Vulkan, VA-API, EGL/Wayland) that cover the same ground with cleaner designs. Those layers produce redundancy. Hardware video decode remains reachable through VA-API, VDPAU, and NVDEC. 3D rendering remains reachable through OpenGL and Vulkan. Buffer allocation happens through GBM regardless of which API sits above it. Each layer exists because it solved a problem once, and the stack accumulates those solutions.</p>
+<p>Carry away this mental model. The Linux video stack repeats a <strong>loader/driver pattern once per API</strong>, with a <strong>vendor-specific driver matrix</strong> underneath, a <strong>kernel DRM boundary</strong> at the bottom, and a <strong>32-bit mirror</strong> of the whole thing alongside it. Every library name and every on-disk path follows from that model.</p>
+<!-- vale off -->
+<!-- vale on -->
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li>Appendix / Bundle formats / <strong><a href="../../bundle-formats/appimage/">AppImage</a></strong> — An AppImage provides a single ELF executable file. The user downloads one file, marks it executable, double-clicks it, and the application runs. The user needs no installer,...<br/><span class="md-tag md-tag--matched">appendix</span> <span class="md-tag">bundle-formats</span></li>
+<li>Appendix / Bundle formats / <strong><a href="../../bundle-formats/flatpak/">Flatpak</a></strong> — Flatpak's storage and distribution model centers on three kinds of packaged units, each tracked independently and combined at runtime.<br/><span class="md-tag md-tag--matched">appendix</span> <span class="md-tag">bundle-formats</span></li>
+<li>Appendix / Linux primitives / <strong><a href="../../linux-primitives/mount-namespaces/">Mount namespaces</a></strong> — A standard Linux process sees a single global filesystem layout. Every other process on the system sees the same /, /usr, and /home. Mounting a filesystem in one place makes...<br/><span class="md-tag md-tag--matched">appendix</span> <span class="md-tag">linux-primitives</span></li>
+</ul>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.copy", "content.code.select", "content.code.annotate", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+<script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="../../../assets/javascripts/panzoom.min.js"></script>
+<script src="../../../assets/javascripts/zoompan.js"></script>
+<script type="module">import mermaid from "https://unpkg.com/mermaid@10.4.0/dist/mermaid.esm.min.mjs";
+mermaid.initialize({});</script></body>
+</html>

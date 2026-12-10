@@ -1,0 +1,1484 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://flatcapsule.github.io/docs/master/architecture/spec/generate/" rel="canonical"/>
+<link href="../" rel="prev"/>
+<link href="../analyze-gpu/" rel="next"/>
+<link href="../../../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>Generating a Capsule - FlatCapsule</title>
+<link href="../../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../../assets/stylesheets/panzoom.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<style>.md-typeset .md-tag.md-tag--matched{background-color:var(--md-accent-fg-color,#448aff);color:#fff}</style><meta name="panzoom-theme" content="material">
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid", ".drawio"], "initial_zoom_level": 1.0}'> </head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#generating-a-capsule">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="FlatCapsule" class="md-header__button md-logo" data-md-component="logo" href="../../.." title="FlatCapsule">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            FlatCapsule
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Generating a Capsule
+            
+          </span>
+</div>
+</div>
+</div>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/flatcapsule/flatcapsule" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="FlatCapsule" class="md-nav__button md-logo" data-md-component="logo" href="../../.." title="FlatCapsule">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    FlatCapsule
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/flatcapsule/flatcapsule" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../..">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../tutorial/run-vkcube/">
+<span class="md-ellipsis">
+    
+  
+    Run vkcube with the GPU Capsule
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../tutorial/run-firefox/">
+<span class="md-ellipsis">
+    
+  
+    Run Firefox with the Audio Capsule
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../reference/cli/">
+<span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Explanation
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/seed-assembly/">
+<span class="md-ellipsis">
+    
+  
+    Seed Assembly
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/discovering-the-closure/">
+<span class="md-ellipsis">
+    
+  
+    Discovering the closure
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/per-library-model/">
+<span class="md-ellipsis">
+    
+  
+    The per-library model
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/comparison-pipeline/">
+<span class="md-ellipsis">
+    
+  
+    The comparison pipeline
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/glibc-constraint/">
+<span class="md-ellipsis">
+    
+  
+    The glibc constraint
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/vulkan-icd-gap/">
+<span class="md-ellipsis">
+    
+  
+    The Vulkan ICD gap
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../explanation/resolver-consumer-contract/">
+<span class="md-ellipsis">
+    
+  
+    The resolver-consumer contract
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../packages/">
+<span class="md-ellipsis">
+    
+  
+    Packages
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_5_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Spec
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_5_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Spec
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Generating a Capsule
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Generating a Capsule
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-scenarios-testing">
+<span class="md-ellipsis">
+      
+        User Scenarios &amp; Testing
+      
+    </span>
+</a>
+<nav aria-label="User Scenarios &amp; Testing" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-story-1-capture-the-hosts-gpu-userspace-graphics-stack">
+<span class="md-ellipsis">
+      
+        User Story 1: Capture the host's GPU userspace (graphics stack)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-story-2-capture-the-hosts-audio-userspace-audio-stack">
+<span class="md-ellipsis">
+      
+        User Story 2: Capture the host's audio userspace (audio stack)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-story-3-capture-both-stacks-in-one-run">
+<span class="md-ellipsis">
+      
+        User Story 3: Capture both stacks in one run
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-story-4-capture-for-more-than-one-architecture-from-one-rootfs">
+<span class="md-ellipsis">
+      
+        User Story 4: Capture for more than one architecture from one rootfs
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-story-5-capture-against-a-redirected-host-or-a-non-standard-mount-point">
+<span class="md-ellipsis">
+      
+        User Story 5: Capture against a redirected host or a non-standard mount point
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#requirements">
+<span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+</a>
+<nav aria-label="Requirements" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#functional-requirements">
+<span class="md-ellipsis">
+      
+        Functional requirements
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-entities">
+<span class="md-ellipsis">
+      
+        Key entities
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#success-criteria">
+<span class="md-ellipsis">
+      
+        Success Criteria
+      
+    </span>
+</a>
+<nav aria-label="Success Criteria" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#measurable-outcomes">
+<span class="md-ellipsis">
+      
+        Measurable outcomes
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#assumptions">
+<span class="md-ellipsis">
+      
+        Assumptions
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#edge-cases">
+<span class="md-ellipsis">
+      
+        Edge Cases
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#execution-flow-as-built">
+<span class="md-ellipsis">
+      
+        Execution flow (as-built)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#related-pages">
+<span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../analyze-gpu/">
+<span class="md-ellipsis">
+    
+  
+    Analyzing the GPU Stack
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../analyze-audio/">
+<span class="md-ellipsis">
+    
+  
+    Analyzing the Audio Stack
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Audio
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Audio
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../audio/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../audio/alsa/">
+<span class="md-ellipsis">
+    
+  
+    ALSA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../audio/pulseaudio/">
+<span class="md-ellipsis">
+    
+  
+    PulseAudio
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../audio/pipewire/">
+<span class="md-ellipsis">
+    
+  
+    PipeWire
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../audio/firmware/">
+<span class="md-ellipsis">
+    
+  
+    Firmware topology (SOF)
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../appendix/portability/">
+<span class="md-ellipsis">
+    
+  
+    Portability
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Bundle formats
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Bundle formats
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../appendix/bundle-formats/appimage/">
+<span class="md-ellipsis">
+    
+  
+    AppImage
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../appendix/bundle-formats/flatpak/">
+<span class="md-ellipsis">
+    
+  
+    Flatpak
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../appendix/bundle-formats/snap/">
+<span class="md-ellipsis">
+    
+  
+    Snap
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Linux primitives
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux primitives
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../appendix/linux-primitives/dynamic-linker/">
+<span class="md-ellipsis">
+    
+  
+    The dynamic linker
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../appendix/linux-primitives/mount-namespaces/">
+<span class="md-ellipsis">
+    
+  
+    Mount namespaces
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../appendix/linux-primitives/user-namespaces/">
+<span class="md-ellipsis">
+    
+  
+    User namespaces
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Libraries
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Libraries
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../appendix/libraries/video-stack/">
+<span class="md-ellipsis">
+    
+  
+    Video Stack
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-scenarios-testing">
+<span class="md-ellipsis">
+      
+        User Scenarios &amp; Testing
+      
+    </span>
+</a>
+<nav aria-label="User Scenarios &amp; Testing" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-story-1-capture-the-hosts-gpu-userspace-graphics-stack">
+<span class="md-ellipsis">
+      
+        User Story 1: Capture the host's GPU userspace (graphics stack)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-story-2-capture-the-hosts-audio-userspace-audio-stack">
+<span class="md-ellipsis">
+      
+        User Story 2: Capture the host's audio userspace (audio stack)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-story-3-capture-both-stacks-in-one-run">
+<span class="md-ellipsis">
+      
+        User Story 3: Capture both stacks in one run
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-story-4-capture-for-more-than-one-architecture-from-one-rootfs">
+<span class="md-ellipsis">
+      
+        User Story 4: Capture for more than one architecture from one rootfs
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-story-5-capture-against-a-redirected-host-or-a-non-standard-mount-point">
+<span class="md-ellipsis">
+      
+        User Story 5: Capture against a redirected host or a non-standard mount point
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#requirements">
+<span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+</a>
+<nav aria-label="Requirements" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#functional-requirements">
+<span class="md-ellipsis">
+      
+        Functional requirements
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-entities">
+<span class="md-ellipsis">
+      
+        Key entities
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#success-criteria">
+<span class="md-ellipsis">
+      
+        Success Criteria
+      
+    </span>
+</a>
+<nav aria-label="Success Criteria" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#measurable-outcomes">
+<span class="md-ellipsis">
+      
+        Measurable outcomes
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#assumptions">
+<span class="md-ellipsis">
+      
+        Assumptions
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#edge-cases">
+<span class="md-ellipsis">
+      
+        Edge Cases
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#execution-flow-as-built">
+<span class="md-ellipsis">
+      
+        Execution flow (as-built)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#related-pages">
+<span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<nav class="md-tags">
+<span class="md-tag">architecture</span>
+<span class="md-tag">generate</span>
+<span class="md-tag">spec</span>
+</nav>
+<h1 id="generating-a-capsule">Generating a Capsule</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Status</strong></td>
+<td>As-built</td>
+</tr>
+<tr>
+<td><strong>Trigger</strong></td>
+<td><code>flatcapsule generate ./rootfs ./out --host / --host-prefix /run/host --kind all</code></td>
+</tr>
+<tr>
+<td><strong>Actor</strong></td>
+<td>A consumer or build pipeline preparing a sandboxed application (flatimage reruns this at every launch), or a person preparing a capsule by hand</td>
+</tr>
+</tbody>
+</table>
+<h2 id="user-scenarios-testing">User Scenarios &amp; Testing</h2>
+<h3 id="user-story-1-capture-the-hosts-gpu-userspace-graphics-stack">User Story 1: Capture the host's GPU userspace (graphics stack)</h3>
+<p>A user names the application's bundled root filesystem and an output location and asks for the graphics stack (<code>--kind gpu</code>). They receive the GPU libraries worth taking as symlink trees (one per architecture) and the host's Vulkan driver manifests reissued to point at those captured drivers, so a sandboxed application renders against the host's hardware-matched drivers. The host and rootfs are read but never modified. Nothing captured is ever loaded or run.</p>
+<p><strong>Independent test</strong>: run <code>--kind gpu</code> against a real rootfs on a GPU-equipped host. Verify the output holds <code>lib/&lt;tuple&gt;/</code> trees and reissued manifests under <code>etc/vulkan/icd.d</code>, <code>manifest.json</code> parses with every audio field absent (not empty), and the host and rootfs are byte-for-byte unchanged.</p>
+<p><strong>Acceptance scenarios</strong>:</p>
+<ol>
+<li><strong>Given</strong> a rootfs carrying a loader for one architecture, <strong>When</strong> the capture runs for the GPU stack, <strong>Then</strong> the reachable GPU libraries worth taking are captured for that architecture and every emitted symlink targets the host's real file through the sandbox-side prefix.</li>
+<li><strong>Given</strong> a host library at least as capable as the bundled counterpart (or with no counterpart at all), <strong>When</strong> the pair is weighed, <strong>Then</strong> the host copy is taken. <strong>Given</strong> a bundled copy strictly richer, <strong>Then</strong> the bundled copy is kept and no link is emitted.</li>
+<li><strong>Given</strong> the host's C library wins its comparison, <strong>When</strong> the architecture's capture finishes, <strong>Then</strong> the whole C-library family travels with it, its runtime helpers are gathered, and the manifest records the matched-pair loader override (host loader path plus the rootfs-side destination resolved within the root's own symlink world).</li>
+<li><strong>Given</strong> a captured Vulkan driver, <strong>When</strong> the run finishes, <strong>Then</strong> the host's manifest for that driver is reissued with the absolute path collapsed to a bare name. Manifests that name kept-in-rootfs drivers are left untouched.</li>
+</ol>
+<h3 id="user-story-2-capture-the-hosts-audio-userspace-audio-stack">User Story 2: Capture the host's audio userspace (audio stack)</h3>
+<p>A user asks for the audio stack (<code>--kind audio</code>) and receives the host's audio client libraries worth taking as symlink trees (one per architecture). The arrangement lets a sandboxed application reach whatever sound server the host session runs. The bridge and support plugins sit where their loaders search, and a default-device redirect matches the live server. The host's audio data trees are mirrored as links. Again the host and rootfs are read but never modified. The shared capture spine (host-vs-bundled comparison, the indivisible C-library family, the matched-pair loader override) is the same one the graphics stack uses.</p>
+<p><strong>Independent test</strong>: run <code>--kind audio</code> against a real rootfs on a host with a live sound server. Verify that the captured bridge plugins sit under <code>lib/&lt;tuple&gt;/alsa-lib</code> and <code>lib/&lt;tuple&gt;/spa-0.2/support</code>, and that the matching redirect exists under <code>etc/alsa/conf.d</code>. Check that the host data trees appear as link forests and that no <code>etc/vulkan/icd.d</code> tree is written. Confirm the manifest's Vulkan ICD location is the empty string and that the host and rootfs are byte-for-byte unchanged.</p>
+<p><strong>Acceptance scenarios</strong>:</p>
+<ol>
+<li><strong>Given</strong> a rootfs carrying a loader for one architecture, <strong>When</strong> the capture runs for the audio stack, <strong>Then</strong> the reachable audio client libraries worth taking are captured for that architecture and every emitted symlink targets the host's real file through the sandbox-side prefix.</li>
+<li><strong>Given</strong> the host's C library wins its comparison (the audio clients pull it into the closure), <strong>When</strong> the architecture's capture finishes, <strong>Then</strong> the family travels together under the same indivisible rule as the graphics stack and the matched-pair loader override is recorded.</li>
+<li><strong>Given</strong> a live sound server, <strong>When</strong> audio is captured, <strong>Then</strong> the captured bridge plugins sit where their loaders search, a default-device redirect matching that server is written, and the host's audio data trees are mirrored as links through the prefix.</li>
+<li><strong>Given</strong> no sound server is reachable, <strong>When</strong> audio is captured, <strong>Then</strong> no redirect is written and the bare kernel interface is left to serve plain ALSA on its own.</li>
+</ol>
+<h3 id="user-story-3-capture-both-stacks-in-one-run">User Story 3: Capture both stacks in one run</h3>
+<p>A user takes the default (<code>--kind all</code>) and prepares a complete capsule in a single invocation. Both the GPU and the audio stack are captured for every architecture the rootfs can run and folded into the one <code>manifest.json</code> a consumer binds from. Because both stacks share one dependency walk over the merged seed frontier, a library both need is discovered once rather than retraced.</p>
+<p><strong>Independent test</strong>: run the capture with defaults on a host with both a GPU and a live sound server. Verify the output carries both the reissued Vulkan manifests and the audio artefacts, and that <code>manifest.json</code> carries both stacks' fields.</p>
+<p><strong>Acceptance scenarios</strong>:</p>
+<ol>
+<li><strong>Given</strong> a rootfs carrying a loader for one architecture, <strong>When</strong> the capture runs with defaults, <strong>Then</strong> both stacks are captured for that architecture from a single merged walk, and every emitted symlink targets the host's real file through the sandbox-side prefix.</li>
+<li><strong>Given</strong> <code>--kind all</code> combined with <code>--kind gpu</code>, <strong>When</strong> the invocation is parsed, <strong>Then</strong> the invocation is refused as a contradiction rather than guessed at.</li>
+<li><strong>Given</strong> a repeated choice such as <code>--kind gpu --kind gpu</code>, <strong>When</strong> the invocation is parsed, <strong>Then</strong> the choice is harmless and means the single stack named.</li>
+</ol>
+<h3 id="user-story-4-capture-for-more-than-one-architecture-from-one-rootfs">User Story 4: Capture for more than one architecture from one rootfs</h3>
+<p>A user captures a multilib rootfs (an example is one prepared for Wine) and receives one capture per architecture the rootfs can actually execute. The architectures are discovered from the loaders the tree carries, without spelling them out.</p>
+<p><strong>Independent test</strong>: capture a rootfs carrying both 64-bit and 32-bit loaders with no <code>--arch</code> flag. Verify that two <code>lib/&lt;tuple&gt;/</code> trees and two manifest entries appear.</p>
+<p><strong>Acceptance scenarios</strong>:</p>
+<ol>
+<li><strong>Given</strong> no <code>--arch</code> and a rootfs with two loaders, <strong>When</strong> the capture runs, <strong>Then</strong> both architectures are served and the manifest carries one entry per tuple.</li>
+<li><strong>Given</strong> an explicit <code>--arch</code> list, <strong>When</strong> the capture runs, <strong>Then</strong> those architectures are served, and an unknown tuple is refused naming the offending text.</li>
+</ol>
+<h3 id="user-story-5-capture-against-a-redirected-host-or-a-non-standard-mount-point">User Story 5: Capture against a redirected host or a non-standard mount point</h3>
+<p>A user points <code>--host</code> at a foreign tree to capture as if it were the host, or changes <code>--host-prefix</code> to match a consumer that binds the host somewhere other than the conventional mount point.</p>
+<p><strong>Independent test</strong>: capture with <code>--host-prefix /mnt/h</code> and verify every emitted symlink target begins <code>/mnt/h/</code>.</p>
+<p><strong>Acceptance scenarios</strong>:</p>
+<ol>
+<li><strong>Given</strong> a custom prefix, <strong>When</strong> links and mirrors are emitted, <strong>Then</strong> every target is composed against it.</li>
+<li><strong>Given</strong> a redirected <code>--host</code>, <strong>When</strong> audio is captured, <strong>Then</strong> libraries are sought beneath the foreign tree but the sound server is still sensed from the live session, since a directory has no running daemon to probe.</li>
+</ol>
+<h2 id="requirements">Requirements</h2>
+<h3 id="functional-requirements">Functional requirements</h3>
+<p><strong>Invocation</strong></p>
+<p><strong>FR-INVOKE-001</strong>: the system MUST check the run's four coordinates at the door and refuse a malformed coordinate before any walking. A valid run needs a rootfs and host that exist and an output directory that is created, with an absolute non-empty sandbox-side prefix after trailing-slash trimming.</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-0-1"><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="gp">$ </span>flatcapsule<span class="w"> </span>generate<span class="w"> </span>./missing<span class="w"> </span>./out<span class="w">                       </span><span class="c1"># ✗ rootfs not found: ./missing</span>
+</span><span id="__span-0-2"><a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="gp">$ </span>flatcapsule<span class="w"> </span>generate<span class="w"> </span>./rootfs<span class="w"> </span>./out<span class="w"> </span>--host-prefix<span class="w"> </span>run/host<span class="w"> </span><span class="c1"># ✗ --host-prefix must be absolute: 'run/host'</span>
+</span><span id="__span-0-3"><a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="gp">$ </span>flatcapsule<span class="w"> </span>generate<span class="w"> </span>./rootfs<span class="w"> </span>./out<span class="w"> </span>--host-prefix<span class="w"> </span>/<span class="w">        </span><span class="c1"># ✗ --host-prefix must be non-empty after stripping trailing slashes</span>
+</span></code></pre></div>
+<p><strong>FR-INVOKE-002</strong>: the system MUST collapse the kind choices into the definite, never-empty set of stacks to capture. Empty means every stack. <code>all</code> means every stack but is refused when combined with a narrower choice, and repeated kinds are harmless.</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="gp">$ </span>flatcapsule<span class="w"> </span>generate<span class="w"> </span>./rootfs<span class="w"> </span>./out<span class="w">                        </span><span class="c1"># no --kind → gpu+audio</span>
+</span><span id="__span-1-2"><a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="gp">$ </span>flatcapsule<span class="w"> </span>generate<span class="w"> </span>./rootfs<span class="w"> </span>./out<span class="w"> </span>--kind<span class="w"> </span>gpu<span class="w"> </span>--kind<span class="w"> </span>gpu<span class="w">  </span><span class="c1"># repeated is harmless → gpu</span>
+</span><span id="__span-1-3"><a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="gp">$ </span>flatcapsule<span class="w"> </span>generate<span class="w"> </span>./rootfs<span class="w"> </span>./out<span class="w"> </span>--kind<span class="w"> </span>all<span class="w"> </span>--kind<span class="w"> </span>gpu<span class="w">  </span><span class="c1"># ✗ --kind=all is mutually exclusive with --kind=gpu and --kind=audio</span>
+</span></code></pre></div>
+<p><strong>FR-INVOKE-003</strong>: the system MUST serve the architectures named explicitly, resolved against the supported roster. When none is named it MUST discover them from the loaders the rootfs carries. A rootfs that can run none of them is refused.</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-2-1"><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="gp">$ </span>flatcapsule<span class="w"> </span>generate<span class="w"> </span>./rootfs<span class="w"> </span>./out<span class="w">                         </span><span class="c1"># no --arch → detected from the loaders ./rootfs carries</span>
+</span><span id="__span-2-2"><a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="gp">$ </span>flatcapsule<span class="w"> </span>generate<span class="w"> </span>./rootfs<span class="w"> </span>./out<span class="w"> </span>--arch<span class="w"> </span>x86_64-linux-gnu<span class="w"> </span><span class="c1"># exactly this architecture</span>
+</span><span id="__span-2-3"><a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="gp">$ </span>flatcapsule<span class="w"> </span>generate<span class="w"> </span>./rootfs<span class="w"> </span>./out<span class="w"> </span>--arch<span class="w"> </span>sparc-linux-gnu<span class="w">  </span><span class="c1"># ✗ unknown architecture tuple: 'sparc-linux-gnu'</span>
+</span></code></pre></div>
+<p><strong>Closure discovery</strong></p>
+<p><strong>FR-WALK-001</strong>: the system MUST discover each architecture's closure by expanding from the kind-appropriate seed frontier across the host's dependency graph. It skips the kernel pseudo-libraries and the program loader. It rejects candidates bearing the wrong architecture's ELF marking, and passes over names the host lacks.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>seed libGL.so.1 → resolves under usr/lib/x86_64-linux-gnu → follow its DT_NEEDED → …
+</span><span id="__span-3-2"><a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>linux-vdso.so.1        → skipped (kernel pseudo-library, backs no file)
+</span><span id="__span-3-3"><a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a>ld-linux-x86-64.so.2   → skipped (the loader travels as a matched pair, not in the closure)
+</span><span id="__span-3-4"><a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a>libfoo.so.1 (i386 copy in a flat dir) → rejected on an x86_64 walk (wrong ELF machine)
+</span><span id="__span-3-5"><a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a>libEGL_nvidia.so.0 on a Mesa host     → resolves to nothing, passed over silently
+</span></code></pre></div>
+<p><strong>Library comparison</strong></p>
+<p><strong>FR-COMPARE-001</strong>: the system MUST weigh each reachable library against its bundled counterpart through an ordered comparison chain that starts with the versioned ABI and moves through exported symbols to the filename digits. It takes the host on a strict-superset win or a complete tie. It keeps the rootfs copy otherwise, and takes the host outright when the rootfs has no counterpart.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>libGL.so.1 : host version set ⊋ rootfs           → take host
+</span><span id="__span-4-2"><a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>libX.so.1  : rootfs symbols ⊋ host               → keep rootfs, emit no link
+</span><span id="__span-4-3"><a href="#__codelineno-4-3" id="__codelineno-4-3" name="__codelineno-4-3"></a>libY.so.2  : every angle abstains (equal/mixed)  → take host (the host was asked for)
+</span><span id="__span-4-4"><a href="#__codelineno-4-4" id="__codelineno-4-4" name="__codelineno-4-4"></a>libZ.so.1  : no counterpart in the rootfs        → take host
+</span></code></pre></div>
+<p><strong>FR-COMPARE-002</strong>: the system MUST apply per-library version-name policy so internal namespaces (the C library's private namespace above all) never make a copy look spuriously newer.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>libc.so.6: GLIBC_PRIVATE grew since the rootfs was built
+</span><span id="__span-5-2"><a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a>  counted  → host looks spuriously newer → wrong verdict
+</span><span id="__span-5-3"><a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a>  excluded → only the public GLIBC_* names weigh (the policy for libc.so.6)   ✓
+</span></code></pre></div>
+<p><strong>The C-library family</strong></p>
+<p><strong>FR-GLIBC-001</strong>: the system MUST treat the C-library family as indivisible: members are deferred and settled together by the C library's own verdict, and the family's runtime helpers (name-service plugins and kin) are gathered whenever the family was taken.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>closure holds libc.so.6, libm.so.6, libpthread.so.0
+</span><span id="__span-6-2"><a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a>  libc verdict = use-host → the whole family taken from the host, together
+</span><span id="__span-6-3"><a href="#__codelineno-6-3" id="__codelineno-6-3" name="__codelineno-6-3"></a>  libc verdict = keep     → the whole family kept from the rootfs
+</span><span id="__span-6-4"><a href="#__codelineno-6-4" id="__codelineno-6-4" name="__codelineno-6-4"></a>then (only when host taken): NSS/idn helpers (libnss_files.so.2, libidn2.so.0, …) gathered too
+</span><span id="__span-6-5"><a href="#__codelineno-6-5" id="__codelineno-6-5" name="__codelineno-6-5"></a>never: one family member from the host beside a sibling from the rootfs
+</span></code></pre></div>
+<p><strong>FR-GLIBC-002</strong>: the system MUST record the matched-pair loader override whenever the host's C library was taken. The record carries the host's real loader located on the outer filesystem, along with the rootfs-side destination resolved within the root's own symlink world and every alias the override must cover.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a>host libc.so.6 taken → override recorded:
+</span><span id="__span-7-2"><a href="#__codelineno-7-2" id="__codelineno-7-2" name="__codelineno-7-2"></a>  host loader   = /lib/x86_64-linux-gnu/ld-linux-x86-64.so.2   (outer path, resolved by the consumer)
+</span><span id="__span-7-3"><a href="#__codelineno-7-3" id="__codelineno-7-3" name="__codelineno-7-3"></a>  rootfs interp = /lib64/ld-linux-x86-64.so.2                  (destination, traced in-root)
+</span><span id="__span-7-4"><a href="#__codelineno-7-4" id="__codelineno-7-4" name="__codelineno-7-4"></a>  plus every alias the override must also cover
+</span><span id="__span-7-5"><a href="#__codelineno-7-5" id="__codelineno-7-5" name="__codelineno-7-5"></a>host libc kept  → no override recorded (the bundled loader is the right one)
+</span></code></pre></div>
+<p><strong>Symlink emission</strong></p>
+<p><strong>FR-EMIT-001</strong>: the system MUST emit each taken library as a symlink named by its loader-visible soname whose target is the host's real file behind the sandbox-side prefix, replacing any stale link from an earlier run.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a>out/lib/x86_64-linux-gnu/libGL.so.1 → /run/host/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0
+</span><span id="__span-8-2"><a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a># named by the loader-visible soname; target is the host file behind the sandbox prefix;
+</span><span id="__span-8-3"><a href="#__codelineno-8-3" id="__codelineno-8-3" name="__codelineno-8-3"></a># any stale link from an earlier run is removed first
+</span></code></pre></div>
+<p><strong>Vulkan driver manifests</strong></p>
+<p><strong>FR-ICD-001</strong>: the system MUST reissue the host Vulkan driver manifests whose driver was captured, judged against the pooled cross-architecture set. It collapses the driver path to a bare name. When nothing was reissued it MUST record the empty string. That empty string means "leave the rootfs's own ICDs in place".</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a>host /usr/share/vulkan/icd.d/radeon_icd.x86_64.json  (libvulkan_radeon.so was taken)
+</span><span id="__span-9-2"><a href="#__codelineno-9-2" id="__codelineno-9-2" name="__codelineno-9-2"></a>  → out/etc/vulkan/icd.d/radeon_icd.x86_64.json  with "library_path": "libvulkan_radeon.so"
+</span><span id="__span-9-3"><a href="#__codelineno-9-3" id="__codelineno-9-3" name="__codelineno-9-3"></a>manifest naming a kept-in-rootfs driver → left untouched
+</span><span id="__span-9-4"><a href="#__codelineno-9-4" id="__codelineno-9-4" name="__codelineno-9-4"></a>no host ICD names a captured driver     → path_dir_vulkan_icd = ""  (leave the rootfs ICDs in place)
+</span></code></pre></div>
+<p><strong>Audio arrangement</strong></p>
+<p><strong>FR-AUDIO-001</strong>: the system MUST detect the live sound server by socket liveness (the modern server preferred when both answer, a stale socket file never mistaken for a live daemon) and settle on the bare kernel interface when neither answers.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a>$XDG_RUNTIME_DIR/pipewire-0    answers connect() → pipewire    (preferred when both answer)
+</span><span id="__span-10-2"><a href="#__codelineno-10-2" id="__codelineno-10-2" name="__codelineno-10-2"></a>$XDG_RUNTIME_DIR/pulse/native  answers connect() → pulseaudio  (only when pipewire is silent)
+</span><span id="__span-10-3"><a href="#__codelineno-10-3" id="__codelineno-10-3" name="__codelineno-10-3"></a>a leftover socket *file* that refuses connect()  → not a live server
+</span><span id="__span-10-4"><a href="#__codelineno-10-4" id="__codelineno-10-4" name="__codelineno-10-4"></a>neither answers                                  → alsa-only
+</span></code></pre></div>
+<p><strong>FR-AUDIO-002</strong>: the system MUST move the captured ALSA bridge and SPA support plugins into the subdirectories their loaders search. It MUST write the default-device redirect matching the detected server (none when no server runs). It MUST also mirror the host's ALSA data as link forests through the prefix. The PipeWire configuration and the SOF firmware topology are mirrored the same way. Each artefact is produced when it applies.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>libasound_module_pcm_pipewire.so → out/lib/&lt;tuple&gt;/alsa-lib/         (where the ALSA loader searches)
+</span><span id="__span-11-2"><a href="#__codelineno-11-2" id="__codelineno-11-2" name="__codelineno-11-2"></a>libspa-support.so                → out/lib/&lt;tuple&gt;/spa-0.2/support/
+</span><span id="__span-11-3"><a href="#__codelineno-11-3" id="__codelineno-11-3" name="__codelineno-11-3"></a>redirect (pipewire)              → out/etc/alsa/conf.d/99-pipewire-default.conf   (none on alsa-only)
+</span><span id="__span-11-4"><a href="#__codelineno-11-4" id="__codelineno-11-4" name="__codelineno-11-4"></a>mirror: host /usr/share/alsa, /usr/share/pipewire, SOF topology → link forests through the prefix
+</span><span id="__span-11-5"><a href="#__codelineno-11-5" id="__codelineno-11-5" name="__codelineno-11-5"></a># each artefact only when it applies (a plugin not installed on an arch is skipped silently)
+</span></code></pre></div>
+<p><strong>Manifest</strong></p>
+<p><strong>FR-MANIFEST-001</strong>: the system MUST write <code>manifest.json</code>, folding every phase's findings into one record. The record holds the per-architecture entries and the ICD location plus the audio outcome and the detected server. Audio fields are absent entirely unless audio ran.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a>out/manifest.json folds: per-architecture entries · path_dir_vulkan_icd · audio locations + detected server
+</span><span id="__span-12-2"><a href="#__codelineno-12-2" id="__codelineno-12-2" name="__codelineno-12-2"></a>--kind gpu run → every audio field absent (serde-skipped), never present-but-empty
+</span></code></pre></div>
+<p><strong>Run integrity</strong></p>
+<p><strong>FR-SAFETY-001</strong>: the system MUST read the host and the rootfs and never change either. No captured file is ever loaded or executed.</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-13-1"><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="gp">$ </span>flatcapsule<span class="w"> </span>generate<span class="w"> </span>./rootfs<span class="w"> </span>./out<span class="w"> </span>--kind<span class="w"> </span>all
+</span><span id="__span-13-2"><a href="#__codelineno-13-2" id="__codelineno-13-2" name="__codelineno-13-2"></a><span class="gp"># </span>./rootfs<span class="w"> </span>and<span class="w"> </span>the<span class="w"> </span>host<span class="w"> </span><span class="o">(</span>/<span class="o">)</span><span class="w"> </span>are<span class="w"> </span>opened<span class="w"> </span>read-only,<span class="w"> </span>no<span class="w"> </span>captured<span class="w"> </span>file<span class="w"> </span>is<span class="w"> </span>ever<span class="w"> </span>executed<span class="w"> </span>—
+</span><span id="__span-13-3"><a href="#__codelineno-13-3" id="__codelineno-13-3" name="__codelineno-13-3"></a><span class="gp"># </span>output<span class="w"> </span>is<span class="w"> </span>only<span class="w"> </span>symlinks,<span class="w"> </span>rewritten<span class="w"> </span>JSON,<span class="w"> </span>and<span class="w"> </span>mirrored<span class="w"> </span>link<span class="w"> </span>trees<span class="w"> </span>under<span class="w"> </span>./out
+</span></code></pre></div>
+<p><strong>FR-SAFETY-002</strong>: the system MUST abandon the run on any phase failure rather than write a half-formed manifest. Partial links on disk are harmless because every step is safe to repeat.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a>audio pipeline fails → run aborts, no manifest.json written
+</span><span id="__span-14-2"><a href="#__codelineno-14-2" id="__codelineno-14-2" name="__codelineno-14-2"></a># links already on disk are harmless: the next run replaces them and re-converges
+</span></code></pre></div>
+<p><strong>FR-OUTPUT-001</strong>: the system MUST report progress on stderr (chosen kinds, architectures, per-architecture tallies and loader-override status, detected server, manifest location) and keep stdout silent.</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-15-1"><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="gp">$ </span>flatcapsule<span class="w"> </span>generate<span class="w"> </span>./rootfs<span class="w"> </span>./out<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w">   </span><span class="c1"># stdout: nothing — all progress is on stderr</span>
+</span><span id="__span-15-2"><a href="#__codelineno-15-2" id="__codelineno-15-2" name="__codelineno-15-2"></a><span class="go">flatcapsule: kinds: gpu+audio                        # this and the rest go to stderr</span>
+</span><span id="__span-15-3"><a href="#__codelineno-15-3" id="__codelineno-15-3" name="__codelineno-15-3"></a><span class="go">flatcapsule: wrote manifest to ./out/manifest.json</span>
+</span></code></pre></div>
+<h3 id="key-entities">Key entities</h3>
+<ul>
+<li><strong>Run context</strong>: the validated coordinates of one capture (rootfs, host, sandbox-side prefix, output root), which the run reads and never changes. The per-architecture stages work through a view of it narrowed to the one architecture in scope.</li>
+<li><strong>Kind set</strong>: the stacks this run captures, settled once from the command line and never empty by construction: asking for nothing means asking for everything.</li>
+<li><strong>Seed frontier</strong>: the per-kind entry-point library names the walks begin from, merged when both stacks are wanted.</li>
+<li><strong>Closure entry</strong>: one reachable host library: the loader-visible name and the real file it resolved to.</li>
+<li><strong>Capture verdict</strong>: the binary keep-rootfs/use-host decision per library pair.</li>
+<li><strong>Capsule output</strong>: the per-architecture link trees and reissued ICD manifests as well as audio artefacts and mirrors.</li>
+<li><strong>Manifest</strong>: the declarative whole-run record the consumer binds from: per-architecture entries (library directory, loader override and aliases, plugin-directory aliases), ICD location, audio locations, detected server.</li>
+</ul>
+<h2 id="success-criteria">Success Criteria</h2>
+<h3 id="measurable-outcomes">Measurable outcomes</h3>
+<ul>
+<li><strong>SC-001</strong>: after a capture, the host and the rootfs are byte-for-byte unchanged.</li>
+<li><strong>SC-002</strong>: re-running the identical capture converges to the same on-disk result (links and mirrors replaced, not duplicated or conflicting).</li>
+<li><strong>SC-003</strong>: every path the manifest names exists beneath the output root, and no artefact exists that the manifest fails to describe. The record claims what was produced.</li>
+<li><strong>SC-004</strong>: the loader override is present in a manifest entry whenever that architecture's C library was captured.</li>
+<li><strong>SC-005</strong>: zero captured files are opened for execution during the run.</li>
+</ul>
+<h2 id="assumptions">Assumptions</h2>
+<ul>
+<li>The bundled rootfs carries a program loader for at least one supported architecture, or architectures are named explicitly.</li>
+<li>The host defaults to the running machine's root. Sound-server detection reflects the live session regardless of <code>--host</code> redirection.</li>
+<li>The output location is writable. The consumer reading the manifest binds the host at the supplied prefix.</li>
+</ul>
+<h2 id="edge-cases">Edge Cases</h2>
+<ul>
+<li>What happens when the prefix is <code>/</code> (empty after trimming) or relative? Refused. Links composed from it could never resolve inside the sandbox (FR-INVOKE-001).</li>
+<li>What happens on a host without the proprietary GPU stack when its seed names are in the frontier? They resolve to nothing and are passed over. The same frontier serves every host (FR-WALK-001).</li>
+<li>What happens when the C library never appears in the closure? The family stays with the rootfs. Taking nothing can never produce a mismatch (FR-GLIBC-001).</li>
+<li>What happens when no host ICD names a captured driver? The empty ICD path is recorded and the consumer leaves the rootfs's ICDs alone (FR-ICD-001).</li>
+<li>What happens when the host runs no sound server? No redirect is written. Plain ALSA already does the right thing (FR-AUDIO-001, FR-AUDIO-002).</li>
+<li>What happens when an ICD manifest names a captured driver by a path that cannot even be reduced to a name? Refused. A manifest that cannot be honoured must not pass without notice (FR-SAFETY-002).</li>
+<li>What happens when a 32-bit plugin was seeded but is not installed on the host? The plugin is skipped on that architecture, matching the walk's tolerance for absent seeds (FR-WALK-001, FR-AUDIO-002).</li>
+</ul>
+<h2 id="execution-flow-as-built">Execution flow <em>(as-built)</em></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Operation</th>
+<th>Performed by</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Settle the invocation by checking the four coordinates (rootfs and host exist, prefix absolute and non-empty, output created) into the run context, and collapse the kind choices into the definite, never-empty set of stacks to capture, refusing "everything" combined with a narrower choice</td>
+<td><a href="../../packages/#command-line-front-end">Command-Line Front End</a>, <a href="../../packages/#run-context">Run Context</a>, <a href="../../packages/#seed-frontier">Seed Frontier</a></td>
+<td><code>src/cli/parser.rs</code>, <code>src/cli/executor.rs</code>, <code>src/env.rs</code>, <code>src/seeds.rs</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Assemble the seed frontier for the requested stacks, the entry-point libraries loaded at runtime by bare name that no dependency record reveals, merged and deduplicated when both stacks are wanted</td>
+<td><a href="../../packages/#seed-frontier">Seed Frontier</a></td>
+<td><code>src/seeds.rs</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Settle the architectures: explicit names resolved against the supported roster, or discovered from the loaders the rootfs actually carries. A rootfs that can run none of them is refused</td>
+<td><a href="../../packages/#architecture-reference">Architecture Reference</a></td>
+<td><code>src/arch.rs</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Per architecture, discover the reachable closure. Expand outward from the seeds across the host's dependency graph to resolve each name to a real host file of the right architecture. Skip kernel pseudo-libraries and the program loader, and pass over names the host lacks</td>
+<td><a href="../../packages/#dependency-discovery">Dependency Discovery</a>, <a href="../../packages/#filesystem-resolution">Filesystem Resolution</a>, <a href="../../packages/#shared-library-reading">Shared Library Reading</a></td>
+<td><code>src/walk/</code>, <code>src/tree.rs</code>, <code>src/shared_object.rs</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Per architecture, weigh every reachable library against its bundled counterpart and emit a host-pointing symlink where the host wins. Consult the comparison chain strongest-first (versioned ABI, exported symbols, filename digits), and a complete tie resolves to the host. Let version-name policy suppress internal churn. Defer the C-library family and settle it as one unit by the C library's own verdict. Gather the family's runtime helpers whenever the family was taken</td>
+<td><a href="../../packages/#library-capture-and-emission">Library Capture and Emission</a>, <a href="../../packages/#capture-verdict">Capture Verdict</a>, <a href="../../packages/#library-comparison">Library Comparison</a>, <a href="../../packages/#abi-capture-policy">ABI Capture Policy</a></td>
+<td><code>src/capture.rs</code>, <code>src/decide.rs</code>, <code>src/compare.rs</code>, <code>src/policy.rs</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Per architecture, when the host's C library was taken, resolve the matched-pair loader override (the host's real loader on the outer filesystem and the rootfs-side destination traced within the root's own symlink world) and finish the per-architecture description</td>
+<td><a href="../../packages/#per-architecture-capture-pipeline">Per-Architecture Capture Pipeline</a>, <a href="../../packages/#filesystem-resolution">Filesystem Resolution</a></td>
+<td><code>src/gpu/pipeline.rs</code>, <code>src/tree.rs</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>GPU runs: reissue the host's Vulkan driver manifests whose driver was captured and collapse each absolute host path to a bare name so the sandbox's own search finds the captured copy. Leave manifests pointing at kept-in-rootfs drivers untouched since this waits for the pooled cross-architecture captured set</td>
+<td><a href="../../packages/#vulkan-driver-manifest-rewrite">Vulkan Driver Manifest Rewrite</a></td>
+<td><code>src/icd.rs</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>On audio runs, detect the live sound server by socket liveness (the modern server preferred, stale socket files seen through) and move the captured ALSA bridge and SPA support plugins into the subdirectories their loaders search. Write the default-device redirect matching the server (none when no server runs), and mirror the host's ALSA data, PipeWire configuration, and SOF firmware topology as link forests pointing back through the sandbox-side prefix</td>
+<td><a href="../../packages/#audio-arrangement">Audio Arrangement</a>, <a href="../../packages/#domain-agnostic-mechanics">Domain-Agnostic Mechanics</a></td>
+<td><code>src/audio/</code>, <code>src/internal/tree_mirror.rs</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Fold every phase's findings (per-architecture entries, the rewritten-manifest location, the audio outcome and detected server) into the single declarative record and write it beneath the output root</td>
+<td><a href="../../packages/#output-manifest">Output Manifest</a></td>
+<td><code>src/manifest.rs</code>, <code>src/outcome.rs</code></td>
+</tr>
+</tbody>
+</table>
+<p>The inter-stage hand-offs travel as the typed records of <a href="../../packages/#inter-stage-records">Inter-Stage Records</a> (<code>src/outcome.rs</code>), so each phase's findings reach the next without re-derivation.</p>
+<div class="panzoom-box" data-key="shift" id="panzoom0" oncontextmenu="return false;">
+<nav class="panzoom-nav">
+<button class="panzoom-reset panzoom-button">
+<svg class="panzoom-icon" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M125.7 160l50.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L48 224c-17.7 0-32-14.3-32-32L16 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 51.2L97.6 97.6c87.5-87.5 229.3-87.5 316.8 0s87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3s-163.8-62.5-226.3 0L125.7 160z"></path>
+</svg>
+</button><button class="panzoom-max panzoom-button">
+<svg class="panzoom-icon" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 32C14.3 32 0 46.3 0 64l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96z"></path>
+</svg>
+</button><button class="panzoom-min panzoom-button panzoom-hidden">
+<svg class="panzoom-icon" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M160 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96zM32 320c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM352 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 320c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0z"></path>
+</svg>
+</button>
+</nav>
+<div class="mermaid">sequenceDiagram
+  actor User
+  participant Entry
+  participant Context
+  participant Orchestrator
+  participant Seeds
+  participant Arch
+  participant PerArch
+  participant Walk
+  participant Tree
+  participant Elf
+  participant Capture
+  participant Verdict
+  participant Compare
+  participant Policy
+  participant Icd
+  participant Audio
+  participant Util
+  participant Manifest
+  participant Host
+  participant Rootfs
+
+  User-&gt;&gt;Entry: generate ROOTFS OUT [--host] [--host-prefix] [--arch] [--kind]
+  Entry-&gt;&gt;Context: validate the four coordinates
+  Entry-&gt;&gt;Seeds: collapse kinds into the capture-request set
+  Entry-&gt;&gt;Orchestrator: settled context + capture request
+  Orchestrator-&gt;&gt;Seeds: merged seed frontier for the requested stacks
+  Orchestrator-&gt;&gt;Arch: settle architectures
+  Arch-&gt;&gt;Rootfs: discover loaders (when none named)
+  loop per architecture
+    Orchestrator-&gt;&gt;PerArch: capture this architecture (the shared per-architecture spine)
+    PerArch-&gt;&gt;Walk: discover the closure from the seeds
+    Walk-&gt;&gt;Tree: resolve each soname to a real host file
+    Tree-&gt;&gt;Arch: consult the search locations
+    Tree-&gt;&gt;Elf: confirm the architecture marking
+    Tree-&gt;&gt;Host: probe the search locations
+    Walk-&gt;&gt;Elf: read each library's declared dependencies
+    Elf-&gt;&gt;Host: read the object's headers
+    Walk--&gt;&gt;PerArch: reachable libraries
+    PerArch-&gt;&gt;Capture: weigh each library and emit links
+    Capture-&gt;&gt;Tree: find the bundled counterpart
+    Tree-&gt;&gt;Rootfs: resolve within the root (links confined)
+    Capture-&gt;&gt;Policy: select the version filter, hold the C-library family together
+    Capture-&gt;&gt;Verdict: which copy wins, per library
+    Verdict-&gt;&gt;Compare: weigh the pair through the chain
+    Compare-&gt;&gt;Elf: read versioned ABI and exported symbols
+    Compare-&gt;&gt;Host: read the host copy
+    Compare-&gt;&gt;Rootfs: read the bundled copy
+    Capture--&gt;&gt;PerArch: taken libraries + whether libc was taken
+    opt host C library was taken
+      PerArch-&gt;&gt;Tree: resolve the matched-pair loader
+      Tree-&gt;&gt;Host: locate the real host loader
+      Tree-&gt;&gt;Rootfs: resolve the override destination (links confined)
+    end
+    PerArch--&gt;&gt;Orchestrator: per-architecture description + taken set
+  end
+  opt gpu requested
+    Orchestrator-&gt;&gt;Icd: reissue manifests naming captured drivers
+    Icd-&gt;&gt;Host: read the host Vulkan ICD manifests
+  end
+  opt audio requested
+    Orchestrator-&gt;&gt;Audio: arrange the captured audio stack
+    Audio-&gt;&gt;Host: probe the live sound server (socket liveness)
+    Audio-&gt;&gt;Util: mirror host data trees as link forests
+    Util-&gt;&gt;Host: read the data and firmware trees
+  end
+  Orchestrator-&gt;&gt;Manifest: fold findings, write manifest.json
+  Entry--&gt;&gt;User: exit 0, progress on stderr
+</div>
+<div class="panzoom-info-box panzoom-info-box-bottom">
+Hold "Shift" to enable pan &amp; zoom
+</div>
+</div>
+<!-- vale off -->
+<!-- vale on -->
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li>Architecture / Spec / <strong><a href="../">Specification</a></strong> — This section is the behavioural specification of FlatCapsule, with one page per use case. Each page records what the tool promises for that request and how the promise travels...<br/><span class="md-tag md-tag--matched">architecture</span> <span class="md-tag md-tag--matched">spec</span></li>
+<li>Architecture / Spec / <strong><a href="../analyze-audio/">Analyzing the Audio Stack</a></strong> — A user asks the two questions the host alone answers before an audio capture. First, which sound server owns the user's session right now. Second, whether the client...<br/><span class="md-tag md-tag--matched">architecture</span> <span class="md-tag md-tag--matched">spec</span> <span class="md-tag">analyze</span></li>
+<li>Architecture / Spec / <strong><a href="../analyze-gpu/">Analyzing the GPU Stack</a></strong> — A user asks what a GPU capture finds on this host. The report names the cards that are plugged in, the kernel driver that claims each, and the vendor userspace world expected...<br/><span class="md-tag md-tag--matched">architecture</span> <span class="md-tag md-tag--matched">spec</span> <span class="md-tag">analyze</span></li>
+</ul>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.copy", "content.code.select", "content.code.annotate", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+<script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="../../../assets/javascripts/panzoom.min.js"></script>
+<script src="../../../assets/javascripts/zoompan.js"></script>
+<script type="module">import mermaid from "https://unpkg.com/mermaid@10.4.0/dist/mermaid.esm.min.mjs";
+mermaid.initialize({});</script></body>
+</html>
